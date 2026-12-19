@@ -1,0 +1,2584 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>低価格アパレル・キャリアサバイバル 〜10年後の俺は何者か〜 | 佐藤の地べたブログ</title>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --fg: #eaeaea;
+      --gray: #888888;
+      --dim: #222222;
+      --border: #666666;
+      --red: #d93838;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: 'Courier New', 'MS Gothic', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', monospace;
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.16) 0px,
+        rgba(0, 0, 0, 0.16) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+
+    .blog-header {
+      width: 100%;
+      max-width: 720px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--dim);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--gray);
+    }
+
+    .blog-title {
+      color: var(--fg);
+      font-weight: bold;
+      letter-spacing: 0.08em;
+    }
+
+    .sound-btn {
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .sound-btn:hover {
+      border-color: var(--fg);
+    }
+
+    .app-wrap {
+      width: 100%;
+      max-width: 720px;
+      padding: 10px 12px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .win {
+      background: var(--bg);
+      border: 2px solid var(--fg);
+      box-shadow: inset 0 0 0 2px var(--bg), inset 0 0 0 3px var(--dim);
+      padding: 12px 14px;
+      position: relative;
+    }
+
+    .status-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border: 2px solid var(--fg);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
+      padding: 10px 12px;
+    }
+
+    .status-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      border-bottom: 1px dashed var(--dim);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+
+    .meta-year {
+      font-weight: bold;
+      letter-spacing: 0.06em;
+    }
+
+    .meta-role {
+      color: var(--gray);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 14px;
+    }
+
+    @media (min-width: 540px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 12px;
+    }
+
+    .stat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--fg);
+      transition: width 0.3s ease;
+    }
+
+    .bar-fill.low {
+      background: var(--red);
+    }
+
+    .text-red {
+      color: var(--red);
+    }
+
+    .event-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--dim);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--gray);
+    }
+
+    .event-title {
+      font-size: 16px;
+      font-weight: bold;
+      margin: 0 0 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .event-text {
+      font-size: 14px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+    }
+
+    .cmd-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .cmd-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      padding: 12px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.5;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: background 0.1s, color 0.1s, border-color 0.1s;
+    }
+
+    .cmd-btn:hover {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+    }
+
+    .cmd-btn:active {
+      transform: translateY(1px);
+    }
+
+    .cmd-arrow {
+      flex-shrink: 0;
+    }
+
+    .delta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+      padding: 8px 10px;
+      border: 1px solid var(--dim);
+      font-size: 13px;
+    }
+
+    .delta-badge {
+      padding: 2px 6px;
+      border: 1px solid var(--border);
+    }
+
+    .delta-badge.neg {
+      color: var(--red);
+      border-color: var(--red);
+    }
+
+    .delta-badge.pos {
+      color: var(--fg);
+      border-color: var(--fg);
+    }
+
+    .sake-note {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--dim);
+      font-size: 12px;
+      color: var(--gray);
+    }
+
+    .alert-banner {
+      border: 2px solid var(--red);
+      color: var(--red);
+      padding: 10px 12px;
+      margin: 12px 0;
+      font-size: 13px;
+      font-weight: bold;
+      white-space: pre-wrap;
+    }
+
+    .reverse-banner {
+      border: 2px solid var(--fg);
+      background: var(--dim);
+      color: var(--fg);
+      padding: 10px 12px;
+      margin: 12px 0;
+      font-size: 13px;
+      white-space: pre-wrap;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .btn-row.horizontal {
+        flex-direction: row;
+      }
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: var(--fg);
+      color: var(--bg);
+      border: 2px solid var(--fg);
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .primary-btn:hover {
+      background: var(--bg);
+      color: var(--fg);
+    }
+
+    .secondary-btn {
+      width: 100%;
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--fg);
+    }
+
+    .branch-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .branch-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .branch-card {
+      text-align: left;
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      padding: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background 0.1s, color 0.1s, border-color 0.1s;
+    }
+
+    .branch-card:hover {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+    }
+
+    .branch-card:hover .branch-sub {
+      color: var(--dim);
+    }
+
+    .branch-name {
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .branch-sub {
+      font-size: 12px;
+      color: var(--gray);
+    }
+
+    .ending-head {
+      text-align: center;
+      border-bottom: 1px solid var(--dim);
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+
+    .ending-subrole {
+      display: inline-block;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      padding: 2px 10px;
+      margin-bottom: 8px;
+      color: var(--gray);
+    }
+
+    .ending-type {
+      font-size: 22px;
+      font-weight: bold;
+      margin: 0;
+      letter-spacing: 0.06em;
+    }
+
+    .ending-body {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    @media (min-width: 560px) {
+      .ending-body {
+        grid-template-columns: 240px 1fr;
+      }
+    }
+
+    .radar-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      border: 1px solid var(--dim);
+      padding: 10px;
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    .history-box {
+      border: 1px dashed var(--dim);
+      padding: 8px 10px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--gray);
+    }
+
+    .title-box {
+      text-align: center;
+      padding: 18px 10px;
+    }
+
+    .title-logo {
+      font-size: 20px;
+      font-weight: bold;
+      line-height: 1.5;
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    @media (min-width: 520px) {
+      .title-logo {
+        font-size: 24px;
+      }
+    }
+
+    .title-desc {
+      font-size: 13px;
+      color: var(--gray);
+      margin: 0 0 18px;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-6px, 2px); }
+      40% { transform: translate(6px, -2px); }
+      60% { transform: translate(-4px, -1px); }
+      80% { transform: translate(4px, 1px); }
+    }
+
+    .do-shake {
+      animation: shake 0.32s ease;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--fg);
+      color: var(--bg);
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: bold;
+      z-index: 1000;
+      display: none;
+    }
+
+    .blog-footer {
+      width: 100%;
+      max-width: 720px;
+      text-align: center;
+      padding: 10px;
+      font-size: 11px;
+      color: var(--gray);
+      border-top: 1px solid var(--dim);
+    }
+
+    /* 極小BGMコントロールバー */
+    .bgm-bar {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px 10px;
+      font-size: 11px;
+      color: var(--gray);
+    }
+
+    .bgm-track-info {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 140px;
+      color: var(--fg);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .bgm-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bgm-mini-btn {
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .bgm-mini-btn:hover {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+    }
+
+    .bgm-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .bgm-slider {
+      width: 68px;
+      accent-color: var(--fg);
+      cursor: pointer;
+      height: 12px;
+    }
+
+    /* 音源読込モーダル */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 1100;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg);
+      border: 2px solid var(--fg);
+      box-shadow: inset 0 0 0 2px var(--bg), inset 0 0 0 3px var(--dim);
+      padding: 14px 16px;
+      font-size: 12px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--dim);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .modal-note {
+      border: 1px dashed var(--border);
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      color: var(--gray);
+      line-height: 1.55;
+    }
+
+    .modal-note code {
+      color: var(--fg);
+    }
+
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 10px 0 14px;
+    }
+
+    .file-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--dim);
+      padding: 6px 8px;
+      flex-wrap: wrap;
+    }
+
+    .file-row-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .file-status {
+      font-size: 11px;
+      color: var(--gray);
+    }
+
+    .file-status.loaded {
+      color: var(--fg);
+    }
+
+    .file-input-hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="blog-header">
+    <div>
+      <span class="blog-title">佐藤の地べたブログ</span>
+      <span style="margin-left:8px;">キャリア診断RPG（大型拡張版）</span>
+    </div>
+    <button id="soundBtn" class="sound-btn">SE: ON</button>
+  </header>
+
+  <main class="app-wrap" id="appWrap">
+    <!-- 極小BGMコントロールバー -->
+    <section id="bgmBar" class="bgm-bar" aria-label="BGMコントロール">
+      <div class="bgm-track-info">
+        <span>♪</span>
+        <span id="bgmTrackName">BGM: 待機中</span>
+      </div>
+      <div class="bgm-controls">
+        <button id="bgmToggleBtn" class="bgm-mini-btn">BGM: ON</button>
+        <label class="bgm-slider-wrap">
+          <span>VOL</span>
+          <input id="bgmVolSlider" class="bgm-slider" type="range" min="0" max="100" value="15">
+          <span id="bgmVolVal">15%</span>
+        </label>
+        <button id="bgmLoadBtn" class="bgm-mini-btn">音源読込</button>
+      </div>
+    </section>
+
+    <section id="statusBar" class="status-bar" style="display: none;">
+      <div class="status-meta">
+        <span id="metaYear" class="meta-year">1年目</span>
+        <span id="metaRole" class="meta-role">役職：新入社員（店舗）</span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-head"><span>満足度</span><span id="valSat">50</span></div>
+          <div class="bar-track"><div id="barSat" class="bar-fill" style="width:50%;"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-head"><span>会社年商</span><span id="valSal">50</span></div>
+          <div class="bar-track"><div id="barSal" class="bar-fill" style="width:50%;"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-head"><span>自分年収</span><span id="valInc">50</span></div>
+          <div class="bar-track"><div id="barInc" class="bar-fill" style="width:50%;"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-head"><span>家族・友人</span><span id="valFam">50</span></div>
+          <div class="bar-track"><div id="barFam" class="bar-fill" style="width:50%;"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mainView" class="win"></section>
+  </main>
+
+  <!-- 音源読込モーダル -->
+  <div id="bgmModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="bgmModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="bgmModalTitle">BGM音源の読み込み・テスト設定</span>
+        <button id="bgmModalClose" class="bgm-mini-btn">✕ 閉じる</button>
+      </div>
+      <div class="modal-note">
+        <strong>GitHub Pages等での公開時：</strong><br>
+        HTMLと同じ階層に <code>./audio/</code> フォルダを作り、以下の6曲のMP3ファイルを配置するだけで自動的に再生されます。<br><br>
+        <strong>今すぐプレビューでテストする場合：</strong><br>
+        下の「ローカルMP3一括選択」から手元のMP3をまとめて選ぶと、ファイル名から6曲を自動マッチングして即座に再生できます。
+      </div>
+
+      <div class="btn-row" style="margin-top:0; margin-bottom:10px;">
+        <button id="bgmBulkSelectBtn" class="primary-btn" style="padding:9px 12px; font-size:13px;">▶ ローカルMP3ファイルを一括選択（複数選択可）</button>
+        <input id="bgmBulkInput" class="file-input-hidden" type="file" accept="audio/*" multiple>
+      </div>
+
+      <div id="bgmFileList" class="file-list"></div>
+
+      <div class="btn-row">
+        <button id="bgmModalCloseBottom" class="secondary-btn" style="padding:8px 12px; font-size:13px;">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <footer class="blog-footer">
+    ※フィクションですが、残業後のストロング缶と日曜夜の胃痛は実体験に基づいています。
+  </footer>
+
+  <script>
+    /* ========================================================================
+       1. データ定義セクション（ルート・シナリオ・10タイプ診断）
+       ======================================================================== */
+
+    const ROUTE_META = {
+      store:        { name: '店舗編（1〜2年目）', role: '店舗配属・新入社員〜店長代行', subBadge: '店舗' },
+      hq_md:        { name: '本部：MD部',         role: '本部・MD部（商品企画）',       subBadge: '本部・MD部' },
+      hq_inv:       { name: '本部：在庫部',       role: '本部・在庫部（物流・配分）',   subBadge: '本部・在庫部' },
+      hq_mk:        { name: '本部：MK部',         role: '本部・MK部（販促・政治）',     subBadge: '本部・MK部' },
+      global:       { name: '海外駐在',           role: '海外事業部・現地駐在',         subBadge: '海外駐在・残留達成' },
+      sv:           { name: 'SV（エリア統括）',   role: 'スーパーバイザー（SV）',       subBadge: 'スーパーバイザー' },
+      sv_returned:  { name: '強制帰国SV',         role: 'SV（海外より強制帰国）',       subBadge: '海外→強制帰国SV' },
+      star_manager: { name: 'スター店長',         role: '旗艦店・スター店長',           subBadge: '旗艦店・スター店長' }
+    };
+
+    const ALL_CAREER_ROUTES = [
+      { id: 'hq_md',        name: '本部：MD部',       sub: '役員・デザイナー・生産部の三方板挟み＆残業地獄。' },
+      { id: 'hq_inv',       name: '本部：在庫部',     sub: '土日休み・定時退社。趣味も友人も守れるが昇格の未来は薄い。' },
+      { id: 'hq_mk',        name: '本部：MK部',       sub: '商売無関係の理不尽だらけ。貫けば伝説、迎合すれば魂が死ぬ。' },
+      { id: 'global',       name: '海外駐在',         sub: '異国でゼロから立ち上げ。成果が出なければ即・強制帰国。' },
+      { id: 'sv',           name: 'SV（エリア統括）', sub: '複数店舗の赤字立て直し。SAの蕎麦とビジホの缶チューハイ。' },
+      { id: 'star_manager', name: 'スター店長',       sub: '現場のカリスマを目指す。常連と仲間は増えるが年収の天井あり。' }
+    ];
+
+    const SAKE_COMMENTS = [
+      '今夜もコンビニのストロング缶を1本開けた。喉が焼ける。',
+      '終電後の暗い部屋。冷えた缶チューハイだけが俺の話を聞いてくれる。',
+      '日曜の夜、サザエさんの気配を感じながらハイボールを流し込んだ。',
+      '冷蔵庫の奥に残っていた発泡酒。ぬるいが、今はこれで十分だ。',
+      '「明日こそ辞表を書いてやる」と呟きながら、また1缶空けた。',
+      '湯船にも浸からず、床に座り込んで缶ビールを流し込んだ。'
+    ];
+
+    /* ------------------------------------------------------------------------
+       SCENARIO_DATA
+       - store: 全8イベント（各選択肢に隠し適性 aptitude: md / inv / mk / global）
+       - 各専門ルート（6ルート）: 全9イベント（3年目〜10年目）
+         ※「商売ロマン」は2回に1回（偶数インデックス 0, 2, 4, 6, 8 のみ配置し、
+           奇数インデックス 1, 3, 5, 7 は4択すべてが無茶・犠牲・妥協の泥臭い選択）
+       ------------------------------------------------------------------------ */
+    const SCENARIO_DATA = {
+      /* ==================== 店舗パート（1〜2年目：全8イベント） ==================== */
+      store: [
+        {
+          id: 'st_01', year: '1年目・春', title: '配属初月：古参お局の畳み方イジメ',
+          text: '低価格アパレル店舗への配属初月。週末セールで荒らされた990円Tシャツのワゴンを前に、歴15年の古参お局が腕を組んで睨んでいる。\n「本部志望の新卒なんだって？そんなトロい手つきでよく正社員名乗れるわね」',
+          choices: [
+            { text: '売れ筋の色とサイズ構成をメモし、なぜこの商品が売れるのかを分析しながら畳む', effects: { satisfaction: 4, sales: 6, income: 2, family: 0 }, aptitude: { md: 1 }, result: 'お局に「メモ取る暇あったら手を動かせ」と怒られたが、商品の傾向が掴めた。' },
+            { text: 'バックヤードの在庫棚と売場の欠品サイズを照合し、補充ルートを最短化する', effects: { satisfaction: 2, sales: 4, income: 2, family: 2 }, aptitude: { inv: 1 }, result: '地味な作業だが、欠品による取りこぼしが減った。' },
+            { text: 'ワゴンが目立つようにPOPの角度と照明の当たり方を工夫して客足を引き寄せる', effects: { satisfaction: 4, sales: 6, income: 0, family: 0 }, aptitude: { mk: 1 }, result: 'お局に「勝手なことするな」と舌打ちされたが、ワゴン前に人だかりができた。' },
+            { text: '何も言わず、お局のやり方通りに黙々と畳み続けて波風を立てない', effects: { satisfaction: -4, sales: 2, income: 4, family: 2 }, aptitude: {}, result: '小言は飛んできたが、致命傷は避けて初月を乗り切った。' }
+          ]
+        },
+        {
+          id: 'st_02', year: '1年目・夏', title: 'インバウンド爆買い客と免税レジのパニック',
+          text: '夏休みに入り、外国人観光客が大量の服を抱えて免税レジに殺到！\n英語が話せるスタッフがおらず、お局は「私は無理！」とバックヤードへ逃亡した。',
+          choices: [
+            { text: '片言の英語と翻訳アプリを駆使して笑顔で対応し、まとめ買いのニーズを聞き出す', effects: { satisfaction: 6, sales: 8, income: 2, family: -2 }, aptitude: { global: 2 }, result: '外国人客から握手を求められた！異国の客と商売する面白さに少し目覚めた。' },
+            { text: '免税用の人気品番がすぐ欠品しないよう、裏で在庫の引き当てと補充に徹する', effects: { satisfaction: 2, sales: 6, income: 2, family: 2 }, aptitude: { inv: 1 }, result: 'レジは混乱したが、売れ筋の在庫切れだけは防ぎ切った。' },
+            { text: '外国人にウケる漢字ロゴTシャツをレジ横に緊急陳列してついで買いを狙う', effects: { satisfaction: 4, sales: 6, income: 2, family: 0 }, aptitude: { mk: 1 }, result: 'レジ待ちの客が次々と手に取った。販促の力を実感した。' },
+            { text: '「免税は規定通り処理します」と淡々と捌き、余計なトラブルを避ける', effects: { satisfaction: -2, sales: 2, income: 4, family: 2 }, aptitude: {}, result: 'ミスなく処理は終えたが、後ろの列からはため息が漏れていた。' }
+          ]
+        },
+        {
+          id: 'st_03', year: '1年目・秋', title: '秋物ニットの大量欠品と他店からの取り寄せ',
+          text: 'TVCMで流れた主力ニットが発売3日で完売。客からは「CM見て来たのに無いのか！」とクレームの嵐。\n倉庫にも在庫がなく、店舗の数字がガタ落ちしている。',
+          choices: [
+            { text: 'なぜこの色だけ異常に売れたのか客層をヒアリングし、似た素材の代替商品を提案する', effects: { satisfaction: 6, sales: 6, income: 2, family: 0 }, aptitude: { md: 2 }, result: '代替商品が飛ぶように売れた。「商品を見る目」が少し養われた気がする。' },
+            { text: '近隣10店舗の在庫データを全件チェックし、余剰在庫をかき集める融通網を作る', effects: { satisfaction: 4, sales: 8, income: 2, family: -2 }, aptitude: { inv: 2 }, result: '他店から在庫を引っ張ることに成功し、クレームを沈静化させた。' },
+            { text: '「完売御礼・次回入荷予約受付中！」の巨大手書きPOPを貼って期待感を煽る', effects: { satisfaction: 4, sales: 6, income: 0, family: 0 }, aptitude: { mk: 1 }, result: '予約リストがみるみる埋まり、店長の目が丸くなった。' },
+            { text: '「欠品は本部の発注ミスです」と謝罪に徹し、定時で帰る', effects: { satisfaction: -4, sales: -4, income: 0, family: 4 }, aptitude: {}, result: 'クレームは減らなかったが、自分のメンタルだけは守った。' }
+          ]
+        },
+        {
+          id: 'st_04', year: '1年目・冬', title: '年末年始の大型セールと広告チラシの失敗',
+          text: '本部の作った年末チラシがダサすぎて、初日の客足が去年の半分！\nお局は「どうせ暇なんだから早上がりさせてよ」とボヤいている。',
+          choices: [
+            { text: '店舗独自のSNSアカウントと店頭ボードで「今買わないと損する防寒コーデ」を打ち出す', effects: { satisfaction: 6, sales: 8, income: 2, family: -2 }, aptitude: { mk: 2 }, result: '地元客がSNSを見て殺到！販促一つで店が変わる手応えを掴んだ。' },
+            { text: 'チラシに載っていない隠れた良質アウターを店頭のマネキンに着せて価値を伝える', effects: { satisfaction: 6, sales: 6, income: 2, family: 0 }, aptitude: { md: 1 }, result: 'マネキン買いが続出し、客単価が大きく跳ね上がった。' },
+            { text: '海外からの旅行客向けに多言語のセール案内を自作して入口に掲げる', effects: { satisfaction: 4, sales: 6, income: 0, family: -2 }, aptitude: { global: 1 }, result: '観光バスの団体客が立ち寄ってくれ、赤字を免れた。' },
+            { text: '暇な時間を使って全スタッフのシフトと休憩を綺麗に回し、平和に過ごす', effects: { satisfaction: 2, sales: -2, income: 2, family: 6 }, aptitude: {}, result: '売上はイマイチだったが、バイトたちからは「話しやすい先輩」と慕われた。' }
+          ]
+        },
+        {
+          id: 'st_05', year: '2年目・春', title: '店長代行の修羅場：バイト3人のLINEバックレ',
+          text: '2年目で店長代行に昇格。だが特売当日の朝、大学生バイト3人から一斉に『今日で辞めます』とLINEブロック！\n現場はパニック状態だ。',
+          choices: [
+            { text: '自腹で弁当を頼み、売場を目玉商品だけに絞って残ったパート全員で乗り切る', effects: { satisfaction: 8, sales: 8, income: -4, family: 4 }, aptitude: {}, result: '「佐藤くんのためなら！」とパート陣が団結し、奇跡の売上レコードを達成した。' },
+            { text: '売れる品番の補充だけに人員を集中させ、在庫回転を止めないオペレーションを組む', effects: { satisfaction: 4, sales: 8, income: 2, family: -2 }, aptitude: { inv: 2 }, result: '最小人数で最大の出荷量を叩き出し、在庫効率の鬼と呼ばれた。' },
+            { text: '留学生バイトのネットワークを頼り、急遽英語対応できるヘルプを2人呼び寄せる', effects: { satisfaction: 6, sales: 6, income: 0, family: 0 }, aptitude: { global: 2 }, result: '多国籍チームでカオスながらも陽気に特売を乗り切った！' },
+            { text: '本部マニュアル通りに開店を遅らせ、エリア長へ不可抗力の報告書を上げる', effects: { satisfaction: -6, sales: -2, income: 6, family: -2 }, aptitude: {}, result: '本部からの評価は守ったが、現場の士気は下がった。' }
+          ]
+        },
+        {
+          id: 'st_06', year: '2年目・夏', title: '思わせぶりな主婦パートの誘惑と売場改革',
+          text: '狭いバックヤードで綺麗な主婦パートが体を寄せて囁く。「今夜、二人だけで飲み直ししません？♡」\n一方、店の婦人服売場はマンネリ化で売上が低迷している。',
+          choices: [
+            { text: '「色気は週末の婦人服売場で炸裂させてくれ」と笑ってかわし、彼女と新作コーデ企画を組む', effects: { satisfaction: 8, sales: 8, income: 2, family: 4 }, aptitude: { mk: 2 }, result: '彼女の接客とPOP企画が大爆発し、婦人服売上が過去最高を記録した！' },
+            { text: '誘いを丁重に断り、30〜40代主婦が本当に欲しい体型カバー商品の要望を徹底ヒアリングする', effects: { satisfaction: 6, sales: 6, income: 2, family: 2 }, aptitude: { md: 2 }, result: '現場のリアルな商品改善レポートが本部のMD部長の目に留まった。' },
+            { text: '防犯カメラの下へ移動し、以後はシフトを機械的に分離してコンプラを守る', effects: { satisfaction: -4, sales: 0, income: 6, family: -2 }, aptitude: {}, result: 'リスクはゼロだが、店内で「冷たい人間」と距離を置かれた。' },
+            { text: '「少しだけなら…」と誘いに乗ってしまい、他店スタッフに目撃される', effects: { satisfaction: -10, sales: -6, income: -8, family: -10 }, aptitude: {}, result: '不倫の噂がエリア中に広まり、メンタルをごっそり削られた！' }
+          ]
+        },
+        {
+          id: 'st_07', year: '2年目・秋', title: 'メンヘラ若手社員の裏垢炎上と棚卸し地獄',
+          text: '深夜の棚卸し中、若手社員が過呼吸で倒れ、SNS裏垢で『この店燃えろ』と書いていたことが発覚。\n同時に在庫データが200点もズレているという地獄の夜だ。',
+          choices: [
+            { text: '裏垢を閉じさせ「俺に全部ぶつけろ」と寄り添い、一緒に店を立て直す約束をする', effects: { satisfaction: 8, sales: 4, income: -2, family: 6 }, aptitude: {}, result: '若手社員は涙ながらに裏垢を削除。店に確かな信頼関係が生まれた。' },
+            { text: '感情を脇に置き、POSログと伝票を徹夜で照合して200点のズレの原因を完全に特定する', effects: { satisfaction: 2, sales: 8, income: 4, family: -6 }, aptitude: { inv: 2 }, result: '物流センターの出荷ミスを見抜き、本部の在庫部から驚嘆された。' },
+            { text: '商品のタグ付け不良が原因と見抜き、工場の検品体制の改善案を本部に提出する', effects: { satisfaction: 4, sales: 6, income: 4, family: -4 }, aptitude: { md: 1 }, result: '商品管理の視点の鋭さが評価された。' },
+            { text: '海外からの輸入コンテナの検品漏れを英語メールで現地窓口へ直接問い合わせて解決する', effects: { satisfaction: 6, sales: 6, income: 4, family: -4 }, aptitude: { global: 2 }, result: '語学力と突破力が海外事業部の耳に入った。' }
+          ]
+        },
+        {
+          id: 'st_08', year: '2年目・冬', title: 'エリア長視察：3年目の運命を決める最終プレゼン',
+          text: '店舗配属2年間の集大成。エリア長と本部人事が視察に訪れた。\n「君はこの2年間、現場で何を見てきた？今後のキャリアで何を武器にしたい？」',
+          choices: [
+            { text: '「客が本当に欲しがる生地・価格・デザインの商品づくりを極めたいです」と語る', effects: { satisfaction: 6, sales: 6, income: 4, family: 0 }, aptitude: { md: 2 }, result: '人事のメモに大きく『MD適性あり』と書かれたのが見えた。' },
+            { text: '「欠品と過剰在庫をなくす物流・在庫の最適化こそ利益の源泉です」と語る', effects: { satisfaction: 4, sales: 6, income: 2, family: 4 }, aptitude: { inv: 2 }, result: '冷静な分析力が在庫部向きだと評価された。' },
+            { text: '「売場の熱狂とSNS・販促の力で、990円の服を宝物に変えてみせます」と語る', effects: { satisfaction: 6, sales: 6, income: 2, family: 0 }, aptitude: { mk: 2 }, result: 'MK部の幹部がニヤリと笑った。' },
+            { text: '「日本の枠を飛び出し、海外の新しい市場でゼロから店を立ち上げたいです」と語る', effects: { satisfaction: 6, sales: 8, income: 4, family: -4 }, aptitude: { global: 2 }, result: '海外事業部の担当者が身を乗り出した。' }
+          ]
+        }
+      ],
+
+      /* ==================== 本部：MD部（3〜10年目：全9イベント） ==================== */
+      hq_md: [
+        {
+          id: 'md_01', year: '3年目', title: '役員・デザイナー・生産部の三方板挟み',
+          text: 'MD部着任早々、全国500店舗分の目玉品番で役員から「原価5%削減・予算120%」の号令。デザイナーは「世界観が死ぬ」と激怒、生産部は「500店舗分のロットで工場がパンクする」と悲鳴。時計は22時。',
+          choices: [
+            { text: '色数を半分に絞って500店舗分のロットをまとめ、品質も原価も守る逆提案を役員にぶつける', effects: { satisfaction: 12, sales: 14, income: 2, family: -2 }, flags: { romanCount: 1 }, result: '会議室は凍ったが論理が役員をねじ伏せた。デザイナーも生産部も笑顔になった。' },
+            { text: '自分が徹夜して代替生地と調整資料を全部作り、役員の顔を立てる（残業40h増）', effects: { satisfaction: -8, sales: 10, income: 14, family: -12 }, flags: { overtimeCount: 1 }, result: '残業代で給料は増えたが、週末の友人との約束をドタキャンした。' },
+            { text: 'デザイナーと生産部を会議室に集め「役員命令だ、黙って従え」と詰め切る', effects: { satisfaction: -10, sales: -6, income: 0, family: -6 }, flags: {}, result: '関係が完全に崩壊し、後日大量の不良品が発生した。' },
+            { text: '現場の言い分をすべて飲み、役員に予算下方修正を弱気に申請する', effects: { satisfaction: -8, sales: -10, income: -8, family: 0 }, flags: {}, result: '「君にMDは無理だ」と一喝され、重要品番を外された。' }
+          ]
+        },
+        {
+          /* 無茶強要回（ロマンなし） */
+          id: 'md_02', year: '4年目', title: '【無茶強要】他部門MDの予算未達と根拠なきトレンドねじ込み',
+          text: '隣の部署の上席MDが「俺のカテゴリが予算未達だから、お前の担当で500店舗分の売上を3億円上乗せしろ。あと今SNSで見た謎のネオンカラー品番を緊急でねじ込め」と丸投げしてきた。',
+          choices: [
+            { text: '連日終電まで残業して500店舗分の投入計画を組み直し、残業代を稼ぎつつ上席MDの穴埋めを被る', effects: { satisfaction: -10, sales: 8, income: 14, family: -14 }, flags: { overtimeCount: 1 }, result: '残業代はガッツリ入ったが、心身ともにボロボロ。家族とも口を利かなくなった。' },
+            { text: '見えない裏地と縫製ランクをこっそり落として粗利を捻出し、デザイナーには事後報告で押し切る', effects: { satisfaction: -12, sales: 10, income: 8, family: -4 }, flags: {}, result: '穴埋めはしたが、客から「最近質が落ちた」とレビューが荒れ始めた。' },
+            { text: '生産部へ「工場の工賃を強引に値切って緊急生産しろ」と無茶を押し付け、自分の数字だけ守る', effects: { satisfaction: -10, sales: 6, income: 10, family: -6 }, flags: {}, result: '生産部から完全に恨まれたが、今期の粗利予算だけは達成した。' },
+            { text: '「根拠のないねじ込みは断ります」と突っぱね、上席MDから査定でボコボコに叩かれる', effects: { satisfaction: 4, sales: -8, income: -12, family: 2 }, flags: {}, result: '品質と筋は守ったが、上席MDの根回しでボーナスが大きく削られた。' }
+          ]
+        },
+        {
+          id: 'md_03', year: '5年目', title: '暖冬による500店舗分・主力コート大爆死',
+          text: '記録的な暖冬で500店舗に投入した冬物コートが全く売れない。倉庫はパンク寸前、役員は「粗利を1%も落とすな」と無茶を言う。',
+          choices: [
+            { text: '責任を被る覚悟で即座に大胆な値下げを決断し、空いた予算で春物トレンドを500店舗へ前倒し投入する', effects: { satisfaction: 12, sales: 14, income: 4, family: -4 }, flags: { romanCount: 1 }, result: '一時的に怒鳴られたが、春物の大ヒットで全社売上をV字回復させた。' },
+            { text: '深夜まで値引きシミュレーションを回し続け、役員が喜ぶ帳尻合わせ資料を作る', effects: { satisfaction: -10, sales: 10, income: 14, family: -14 }, flags: { overtimeCount: 1 }, result: '残業代で口座は潤ったが、休日は泥のように眠るだけになった。' },
+            { text: '全国500店舗へ「気合でプロパー売りしろ、値下げ禁止」と精神論を飛ばす', effects: { satisfaction: -10, sales: -10, income: -4, family: -4 }, flags: {}, result: '店舗から猛反発を食らい、春になっても冬物が山積みのまま大赤字になった。' },
+            { text: '役員の顔色をうかがい、判断を来週まで先送りして様子を見る', effects: { satisfaction: -8, sales: -12, income: -8, family: 0 }, flags: {}, result: 'タイミングを逃し、春物の工場枠も他社に奪われた。' }
+          ]
+        },
+        {
+          /* 無茶強要回（ロマンなし）※6年目開始 */
+          id: 'md_04', year: '6年目・春', title: '【無茶強要】社長の直前ちゃぶ台返し「全色作り直せ！」',
+          text: '金曜19時、500店舗分の生産が動き出した直後に社長がサンプルを見て激怒。\n「これじゃ世界と戦えない！全色作り直せ！目玉品番の投入数も倍積め！月曜朝イチで再提出だ！」\n今週末は久々に家族・友人との旅行の予定が入っている。',
+          choices: [
+            { text: '旅行をドタキャンして土日48時間ぶっ通しで会社に泊まり込み、社長の鶴の一声に完全対応する', effects: { satisfaction: -12, sales: 12, income: 16, family: -18 }, flags: { overtimeCount: 1 }, result: '社長は大絶賛し休日出勤手当も出たが、家族・友人からの信頼は地に落ちた。' },
+            { text: '海外工場に違約金覚悟のキャンセルを押し付け、他社売れ筋の色展開を丸パクリして月曜朝をやり過ごす', effects: { satisfaction: -14, sales: 6, income: 8, family: 2 }, flags: {}, result: '旅行には行けたが、デザイナーと工場から「プライドはないのか」と軽蔑された。' },
+            { text: '若手MDとデザイナーに休日出勤を強制し、自分は指示だけ出して旅行へ行く', effects: { satisfaction: -12, sales: 4, income: 6, family: 6 }, flags: {}, result: '月曜に出社すると、部下の目が完全に死んでいて誰も口を利いてくれない。' },
+            { text: '「500店舗分の生地手配済みで物理的に不可能です」と社長に逆らい、月曜朝に大目玉を食らう', effects: { satisfaction: 4, sales: -6, income: -10, family: 8 }, flags: {}, result: '旅行は最高だったが、社長からの評価はガタ落ちした。' }
+          ]
+        },
+        {
+          id: 'md_05', year: '6年目・秋', title: '海外工場のストライキとCM連動商品の危機',
+          text: '秋のTVCM連動商品（500店舗一斉発売）が工場ストで3週間遅れる見込み。デザイナーは「仕様変更NG」、社長は「間に合わなければ首を飛ばす」と殺気立っている。',
+          choices: [
+            { text: 'デザイナーと国内資材を探し出し、空輸コストを削る代わりに限定モデルとして付加価値をつける', effects: { satisfaction: 12, sales: 14, income: 6, family: -4 }, flags: { romanCount: 1 }, result: '限定仕様がSNSでバズり500店舗で即完売！デザイナーから感謝された。' },
+            { text: '休日返上＆徹夜で高額な空輸便を強引に手配し、残業代を稼ぎつつCMに間に合わせる', effects: { satisfaction: -10, sales: 12, income: 14, family: -14 }, flags: { overtimeCount: 1 }, result: 'CMには間に合ったが、過労で帯状疱疹が出た。' },
+            { text: '工場に違約金を突きつけ、デザイナーを「自己満野郎」と怒鳴りつける', effects: { satisfaction: -12, sales: -8, income: -4, family: -6 }, flags: {}, result: '工場が出荷停止し、CMは商品なしの放送事故になった。' },
+            { text: '「なんとかなります」と嘘の報告で時間稼ぎをする', effects: { satisfaction: -10, sales: -12, income: -10, family: 0 }, flags: {}, result: '直前でバレて社長が大激怒。信用を失った。' }
+          ]
+        },
+        {
+          /* 無茶強要回（ロマンなし） */
+          id: 'md_06', year: '7年目', title: '【無茶強要】前任MDが放置した500店舗分の滞留在庫丸投げ',
+          text: '栄転した前任の上席MDが放置していた500店舗分の滞留在庫25万着が今期の決算を直撃する。\n上席MDは「引き継いだお前の責任だろ、今期中に数字を消せ」と丸投げして逃亡した。',
+          choices: [
+            { text: '深夜まで全国500店舗への強制配分リストを作り上げ、現場の悲鳴を無視して押し込む', effects: { satisfaction: -12, sales: 10, income: 14, family: -12 }, flags: { overtimeCount: 1 }, result: '決算の数字は綺麗になり残業代も稼いだが、500店舗の店長たちから悪魔と呼ばれた。' },
+            { text: '二束三文でバッタ屋へ大量処分し、ブランド毀損の批判を一人で浴びる', effects: { satisfaction: -10, sales: 4, income: 6, family: -4 }, flags: {}, result: '倉庫は空いたが、街の激安ワゴンに自社ロゴが並び胸が痛んだ。' },
+            { text: '「前任者のミスです」と過去のメールを役員会に提出し、社内政治で責任を回避する', effects: { satisfaction: -12, sales: -4, income: 8, family: -6 }, flags: {}, result: '自分の身は守ったが、社内での人望は完全に消えた。' },
+            { text: '正直に評価損を計上して大赤字を出し、MD部の責任を一身に背負って減給される', effects: { satisfaction: 4, sales: -10, income: -14, family: 2 }, flags: {}, result: '潔いとは言われたが、ボーナスが半分になった。' }
+          ]
+        },
+        {
+          /* 8年目開始 */
+          id: 'md_07', year: '8年目', title: '競合他社のパクリ騒動と自社オリジナル開発',
+          text: '最大のライバル社が我が社の主力パンツとそっくりの商品を200円安く出してきた。\n役員は「さらに300円安くしろ」と叫び、デザイナーは「安売り合戦は嫌だ」と泣いている。',
+          choices: [
+            { text: '価格競争から降り、生産部と共同開発した独自の高機能ストレッチ素材で「高くても売れる定番」を作る', effects: { satisfaction: 14, sales: 14, income: 6, family: -2 }, flags: { romanCount: 1 }, result: '履き心地が口コミで広がり、ライバル社を圧倒する看板商品になった！' },
+            { text: '徹夜で原価を削り倒し、ライバルより100円安い消耗戦モデルを無理やりねじ込む', effects: { satisfaction: -10, sales: 10, income: 14, family: -14 }, flags: { overtimeCount: 1 }, result: '売上は維持し残業代も増えたが、誰も幸せにならない消耗戦だった。' },
+            { text: '法務部に丸投げして訴訟騒ぎを起こし、売場の対応を放置する', effects: { satisfaction: -8, sales: -10, income: -4, family: -4 }, flags: {}, result: '裁判が長引く間に客を根こそぎ奪われた。' },
+            { text: '「そのうち飽きられますよ」と静観して何もしない', effects: { satisfaction: -8, sales: -12, income: -8, family: 0 }, flags: {}, result: 'シェアを半分持っていかれた。' }
+          ]
+        },
+        {
+          /* 無茶強要回（ロマンなし） */
+          id: 'md_08', year: '9年目', title: '【無茶強要】次期MD部長レースの泥沼',
+          text: '次期MD部長の座を巡り、同期のエースと一騎打ちになった。\n社長は「今年度の年商を最も押し上げた方に任せる」と宣言。手段を選んでいる暇はない。',
+          choices: [
+            { text: 'プライベートを完全に捨て、毎日午前様まで全品番を監視して数字を絞り出す', effects: { satisfaction: -12, sales: 14, income: 16, family: -18 }, flags: { overtimeCount: 1 }, result: '圧倒的な数字を叩き出した。スマホのプライベート通知はもう鳴らない。' },
+            { text: '同期が担当する品番の工場枠を裏工作で自社側に引き寄せ、出し抜く', effects: { satisfaction: -14, sales: 8, income: 12, family: -10 }, flags: {}, result: 'レースには勝ったが、同期とは二度と口を利かなくなった。' },
+            { text: '来期の売上を前倒し計上するギリギリの会計テクニックで数字を盛る', effects: { satisfaction: -12, sales: 10, income: 10, family: -6 }, flags: {}, result: '数字は作ったが、来年以降の爆弾を自分で埋めた気分だ。' },
+            { text: 'レースから降りて定時で帰り、同期に部長の座を譲る', effects: { satisfaction: 4, sales: -6, income: -10, family: 10 }, flags: {}, result: '心は軽くなったが、同期の下で働く屈辱が残った。' }
+          ]
+        },
+        {
+          id: 'md_09', year: '10年目', title: '役員昇格の壁：最終経営査定',
+          text: '10年目、次期執行役員候補の最終査定。残業代で稼ぐ馬車馬で終わるか、会社を背負う怪物になるか。\n社長が冷徹に問う。「君は会社の年商を背負う覚悟はあるのか？」',
+          choices: [
+            { text: '「数字は必ず作ります。その代わり、現場と生産部が誇りを持てる商品づくりに舵を切らせてください」と腹を括る', effects: { satisfaction: 14, sales: 12, income: 8, family: 4 }, flags: { romanCount: 1 }, result: '社長「……面白い。君のやり方に賭けてみよう」静かな拍手が起きた。' },
+            { text: '休日もプライベートもすべて会社に捧げ、全品番の粗利と年商を1%でも引き上げる計画を完璧にプレゼンする', effects: { satisfaction: -10, sales: 16, income: 16, family: -16 }, flags: { overtimeCount: 1 }, result: '社長は満足げに頷いた。年収も権力も手に入る。ただ、大切な誰かの顔がもう思い出せない。' },
+            { text: '「部下にも私と同じ残業と数字を徹底させ、力で売上を作ります」と宣言する', effects: { satisfaction: -12, sales: -6, income: -6, family: -8 }, flags: {}, result: '社長「時代錯誤だ」とバッサリ斬られた。' },
+            { text: '「無理のない範囲でワークライフバランスを…」と無難に答える', effects: { satisfaction: 0, sales: -10, income: -10, family: 6 }, flags: {}, result: '社長「君は係長止まりだな」と査定表を閉じられた。' }
+          ]
+        }
+      ],
+
+      /* ==================== 本部：在庫部（3〜10年目：全9イベント） ==================== */
+      hq_inv: [
+        {
+          id: 'inv_01', year: '3年目', title: '土日休みと定時退社、そして給料明細の現実',
+          text: '本部・在庫部へ異動。18時定時、完全土日休み！\n久々に友人とキャンプへ行けそうだが、給与明細は残業代ゼロでガクッと下がっていた。',
+          choices: [
+            { text: '定時内で終わるExcelマクロを自作し、空いた時間で欠品店舗への500店舗横断融通ルートを改善する', effects: { satisfaction: 10, sales: 8, income: 2, family: 8 }, flags: { romanCount: 1 }, result: '店舗から感謝の電話が来た。給料は上がらないが気分はいい。' },
+            { text: 'マニュアル通りに淡々とこなし、18時01分に退社して趣味と飲み会を満喫する', effects: { satisfaction: 6, sales: 2, income: -4, family: 14 }, flags: {}, result: 'メンタルは絶好調。ただ、出世コースからは完全に外れている。' },
+            { text: '「他部署のミスを全部洗い出します！」と余計な敵を作る', effects: { satisfaction: -8, sales: -4, income: -4, family: -6 }, flags: {}, result: '「在庫部の厄介者」扱いされ、居心地が悪くなった。' },
+            { text: '「定時で帰れるなら何でもいいや」と最低限の入力だけしてスマホをいじる', effects: { satisfaction: -6, sales: -8, income: -8, family: 4 }, flags: {}, result: 'ミスが増えて上司から静かに評価を下げられた。' }
+          ]
+        },
+        {
+          /* 無茶強要回（ロマンなし） */
+          id: 'inv_02', year: '4年目', title: '【無茶強要】物流倉庫のシステム障害と週末の予定',
+          text: '金曜の夕方、物流センターの出荷システムがダウン！このままでは全国500店舗の週末特売に商品が間に合わない。\nしかし明日は朝から楽しみにしていた趣味の大会がある。',
+          choices: [
+            { text: '趣味の大会を諦めて休日出勤し、手作業で500店舗分の出荷伝票を打ち直す', effects: { satisfaction: -8, sales: 10, income: 6, family: -12 }, flags: { overtimeCount: 1 }, result: '店舗は救ったが、数ヶ月準備した大会に出られず虚無感に襲われた。' },
+            { text: '「システム部の責任です」と突っぱねて定時で帰り、週末を満喫する', effects: { satisfaction: 2, sales: -10, income: -6, family: 10 }, flags: {}, result: '大会は最高だったが、月曜朝に営業部から猛クレームを浴びた。' },
+            { text: '大型店だけ手作業で出荷し、小型店の欠品は見捨てて定時で帰る', effects: { satisfaction: -8, sales: 2, income: -2, family: 6 }, flags: {}, result: '小型店の店長たちから恨まれたが、最小限の被害で済ませた。' },
+            { text: '後輩に徹夜作業を押し付け、自分は「何かあったら電話して」と言って帰る', effects: { satisfaction: -10, sales: 4, income: -2, family: 6 }, flags: {}, result: '後輩が翌週から口を利いてくれなくなった。' }
+          ]
+        },
+        {
+          id: 'inv_03', year: '5年目', title: '同期エリートMDからの無理な在庫押し込み',
+          text: '同期のMDから「売れ残り在庫、500店舗に強制配分しといて。今日中にね」と丸投げされた。\n今日は家族・友人との大切なディナーがある。',
+          choices: [
+            { text: '売れている大型店だけに絞った配分案を30分で組み、定時退社してディナーへ向かう', effects: { satisfaction: 10, sales: 8, income: 2, family: 10 }, flags: { romanCount: 1 }, result: '店舗も同期も納得し、ディナーにも間に合った。静かなプロの仕事だ。' },
+            { text: '「締切を過ぎているので来週処理します」と淡々と返し、定時でディナーへ向かう', effects: { satisfaction: 4, sales: -2, income: -4, family: 14 }, flags: {}, result: 'ディナーは最高だった。同期からは「融通の利かない奴」と言われた。' },
+            { text: '「お前の発注ミスだろ！」と社内チャットで晒して喧嘩する', effects: { satisfaction: -8, sales: -6, income: -6, family: -4 }, flags: {}, result: '部長同士の揉め事に発展し、始末書を書かされた。' },
+            { text: 'ディナーをドタキャンして深夜まで一人で肩代わりする', effects: { satisfaction: -10, sales: 2, income: 2, family: -14 }, flags: {}, result: '同期は感謝もせず定時帰り。何のために在庫部に来たのかわからない。' }
+          ]
+        },
+        {
+          /* 無茶強要回（ロマンなし）※6年目開始 */
+          id: 'inv_04', year: '6年目・春', title: '【無茶強要】在庫部の人員削減と業務倍増',
+          text: 'コスト削減で在庫部の派遣スタッフが2人切られ、その分の配分業務がすべて自分に降ってきた。\nこのままでは自慢の定時退社が崩壊する。',
+          choices: [
+            { text: '毎日3時間残業して完璧にこなし、わずかな残業代で生活費を補う', effects: { satisfaction: -10, sales: 6, income: 8, family: -14 }, flags: { overtimeCount: 1 }, result: '在庫部にいるメリットが完全に消滅した。疲れが抜けない。' },
+            { text: '細かいサイズ別の配分精度を落とし、ざっくり処理して18時退社死守', effects: { satisfaction: -6, sales: -8, income: -4, family: 12 }, flags: {}, result: '定時は守ったが、店舗から「Sサイズばっかり届く！」と苦情が増えた。' },
+            { text: '「これ以上は無理です」と部長に直談判し、評価ダウンと引き換えに業務を減らしてもらう', effects: { satisfaction: -4, sales: -4, income: -8, family: 10 }, flags: {}, result: '昇格の芽は完全に消えたが、穏やかな夕方を取り戻した。' },
+            { text: '店舗側に「自分で発注数を入力しろ」と作業を丸投げして逃げる', effects: { satisfaction: -8, sales: -6, income: -2, family: 6 }, flags: {}, result: '現場から「本部の在庫部は穀潰しだ」と陰口を叩かれた。' }
+          ]
+        },
+        {
+          id: 'inv_05', year: '6年目・秋', title: '同期の昇格ラッシュと在庫部の静かな午後',
+          text: '春の異動発表。MDやSVの同期が次々と管理職に昇格していく。自分の名前は今年もなかった。\n窓の外は穏やかな晴れ。今週末は趣味のイベントがある。',
+          choices: [
+            { text: '出世は気にせず、全店の欠品率を下げる自動発注ロジックの勉強を始め市場価値を高める', effects: { satisfaction: 10, sales: 10, income: 4, family: 8 }, flags: { romanCount: 1 }, result: '誰にも褒められないが、物流コストが目に見えて改善された。' },
+            { text: '「あいつらは胃に穴を開けて稼いでる。俺には土日と健康がある」と割り切って友人と乾杯する', effects: { satisfaction: 6, sales: 0, income: -4, family: 14 }, flags: {}, result: 'ビールがうまい。給料は安いが、人生の幸福度では負けていない気がする。' },
+            { text: '人事部に乗り込み「なぜ俺が上がらないんだ！」と詰め寄る', effects: { satisfaction: -10, sales: -2, income: -6, family: -6 }, flags: {}, result: '「成果が伴っていません」と冷たく返された。' },
+            { text: '「どうせ俺なんて…」と腐って午後の仕事を適当に流す', effects: { satisfaction: -10, sales: -6, income: -6, family: -4 }, flags: {}, result: '出荷指示を間違え、結局残業する羽目になった。' }
+          ]
+        },
+        {
+          /* 無茶強要回（ロマンなし） */
+          id: 'inv_06', year: '7年目', title: '【無茶強要】猛暑で夏物枯渇！東西エリアの在庫奪い合い',
+          text: '異常猛暑でTシャツが全国的に枯渇。関東エリア長と関西エリア長の両方から「うちのエリアに優先して回せ！」と怒鳴り込みの電話が鳴り止まない。',
+          choices: [
+            { text: '発言力の強い関東エリア長に媚びて優先配分し、関西からのクレームは無視する', effects: { satisfaction: -10, sales: 4, income: 4, family: -2 }, flags: {}, result: '関東からは感謝されたが、関西エリアの売上が壊滅した。' },
+            { text: '全店に均等に1枚ずつ薄く配分し、誰からも文句が出ないように逃げる', effects: { satisfaction: -8, sales: -6, income: -4, family: 4 }, flags: {}, result: '売れる店が即欠品し、機会損失だけが広がった。' },
+            { text: '電話を無視して定時で帰り、部長に調整をすべて丸投げする', effects: { satisfaction: -6, sales: -8, income: -8, family: 8 }, flags: {}, result: '平穏は守ったが、部長からの信用はゼロになった。' },
+            { text: '深夜まで両エリア長に頭を下げて回り、胃薬を飲みながら妥協点を探る', effects: { satisfaction: -12, sales: 6, income: 2, family: -10 }, flags: { overtimeCount: 1 }, result: 'なんとか収まったが、在庫部なのに胃に穴が空きそうだ。' }
+          ]
+        },
+        {
+          /* 8年目開始 */
+          id: 'inv_07', year: '8年目', title: 'AI自動発注システム導入プロジェクト',
+          text: '会社が外部ベンダーと組んでAI自動発注を導入することになった。\n「これで在庫部の仕事は半分になる」と噂され、ベテラン社員たちは戦々恐々としている。',
+          choices: [
+            { text: '店舗時代の現場感覚をAIのパラメータ設計に落とし込み、現場が本当に使いやすいシステムに仕上げる', effects: { satisfaction: 12, sales: 12, income: 6, family: 6 }, flags: { romanCount: 1 }, result: '「現場の分かる在庫マン」としてベンダーからも重宝された！' },
+            { text: 'システム導入の波に逆らわず、定時内でマニュアル整備だけを淡々とこなす', effects: { satisfaction: 4, sales: 4, income: -2, family: 12 }, flags: {}, result: '波風は立たないが、自分の仕事がAIに置き換わる日も近そうだ。' },
+            { text: '「AIなんて現場を知らない！」と導入会議で反対論をぶち上げる', effects: { satisfaction: -8, sales: -6, income: -6, family: -4 }, flags: {}, result: '老害扱いされてプロジェクトから外された。' },
+            { text: '勉強するのが面倒なので、設定をすべてベンダーに丸投げする', effects: { satisfaction: -8, sales: -10, income: -6, family: 4 }, flags: {}, result: '使い物にならないシステムが完成し、全店が大混乱した。' }
+          ]
+        },
+        {
+          /* 無茶強要回（ロマンなし） */
+          id: 'inv_08', year: '9年目', title: '【無茶強要】給与テーブル改定と副業の誘惑',
+          text: '会社の給与制度が変わり、在庫部のような間接部門の昇給幅がさらに圧縮された。\n年収は20代の頃からほぼ横ばい。友人からは「週末に手伝ってくれ」と副業の誘いが来ている（社内規定は禁止）。',
+          choices: [
+            { text: '社内規定を守って副業は断り、安い給料の中で慎ましく趣味と休日を楽しむ', effects: { satisfaction: 2, sales: 0, income: -6, family: 12 }, flags: {}, result: 'お金はないが、心は穏やか。週末の公園散歩が染みる。' },
+            { text: 'バレない範囲でこっそり副業を始め、土日の自由時間を削って稼ぐ', effects: { satisfaction: -6, sales: -2, income: 10, family: -10 }, flags: {}, result: '小遣いは増えたが、常にバレる恐怖と疲労感がつきまとう。' },
+            { text: '資格取得のために平日夜と休日をすべて勉強に捧げ、転職の準備を進める', effects: { satisfaction: -4, sales: -2, income: 4, family: -10 }, flags: {}, result: '友人との飲み会を全部断り、少し孤独になった。' },
+            { text: 'やけになって高級時計をローンで買ってしまい、毎月の返済に追われる', effects: { satisfaction: -10, sales: 0, income: -10, family: -4 }, flags: {}, result: '一瞬だけ気分が晴れたが、翌月から地獄の節約生活が始まった。' }
+          ]
+        },
+        {
+          id: 'inv_09', year: '10年目', title: '10年目のキャリア面談：平穏か、挑戦か',
+          text: '10年目の節目。上司から「君は在庫部の生き字引だ。このまま穏やかに支えてくれるか、それとも高みを目指すか？」と問われた。',
+          choices: [
+            { text: '「在庫の最適化は会社最大の利益源です。在庫部から全社の売上を押し上げる仕組みを作らせてください」', effects: { satisfaction: 12, sales: 12, income: 6, family: 6 }, flags: { romanCount: 1 }, result: '上司が驚いた顔で頷いた。地味な部署から確かな爪痕を残した。' },
+            { text: '「今の環境で家族や趣味の時間を大切にしながら、縁の下の力持ちを続けたいです」', effects: { satisfaction: 8, sales: 0, income: -4, family: 14 }, flags: {}, result: '昇給は見込めないが、穏やかで温かい毎日が約束された。' },
+            { text: '「在庫部を軽視するこの会社がおかしい！」と説教を始める', effects: { satisfaction: -8, sales: -4, income: -6, family: -4 }, flags: {}, result: '上司は苦笑いして面談を打ち切った。' },
+            { text: '「特に希望はありません、お任せします」と思考停止で答える', effects: { satisfaction: -6, sales: -4, income: -6, family: 4 }, flags: {}, result: '現状維持が決定。何も変わらない日々が続く。' }
+          ]
+        }
+      ],
+
+      /* ==================== 本部：MK部（3〜10年目：全9イベント） ==================== */
+      hq_mk: [
+        {
+          id: 'mk_01', year: '3年目', title: '役員のメンツだけの無意味な300ページ資料',
+          text: '本部・MK部へ異動。だが実態は社内政治の巣窟だった。\n部長「専務が好きな横文字を散りばめた300ページのブランド理念資料を明日までに作れ。店舗の売上？後回しだ！」',
+          choices: [
+            { text: '「300ページの理念より、今週末の990円ニットを売る1枚のチラシが必要です」と現場データで逆らう', effects: { satisfaction: 12, sales: 12, income: -10, family: 4 }, flags: { mkRebelCount: 1, romanCount: 1 }, result: '部長は激怒し査定を最低に落とした。だが店舗の店長たちから密かに感謝のメールが届いた。' },
+            { text: '専務が喜びそうな「シナジー」「DX」「パーパス」を完璧に盛り込んだ資料を徹夜で作る', effects: { satisfaction: -14, sales: -4, income: 14, family: -8 }, flags: { mkSalarymanCount: 1 }, result: '専務「素晴らしい！」評価は急上昇したが、鏡の中の自分の目が死んでいた。' },
+            { text: '「こんなゴミ資料は作れません！」と部長の机を叩く', effects: { satisfaction: -10, sales: -6, income: -10, family: -6 }, flags: {}, result: 'ただの感情的な反抗とみなされ、コピー取り係に降格された。' },
+            { text: 'ネットから適当にコピペして体裁だけ整えて提出する', effects: { satisfaction: -12, sales: -8, income: -8, family: -4 }, flags: {}, result: '役員会で中身を突っ込まれて大恥をかいた。' }
+          ]
+        },
+        {
+          /* 無茶強要回（ロマンなし） */
+          id: 'mk_02', year: '4年目', title: '【無茶強要】役員の娘が推す謎アイドルの起用',
+          text: '専務の娘がファンだという無名アイドルを、春のメインビジュアルに起用しろという理不尽な鶴の一声。\nターゲット客層とは1ミリも合っていない。',
+          choices: [
+            { text: '「若年層への新たなリーチです！」と専務を絶賛する企画書を書き上げ、出世の点数を稼ぐ', effects: { satisfaction: -14, sales: -6, income: 14, family: -6 }, flags: { mkSalarymanCount: 1 }, result: '専務から気に入られ昇給したが、店舗ではポスターが全く機能しなかった。' },
+            { text: '予算を極限まで削ってWebの片隅にだけ載せ、専務と現場の両方に嘘の報告をして誤魔化す', effects: { satisfaction: -10, sales: 2, income: 4, family: -6 }, flags: {}, result: '誰からも感謝されず、胃薬を飲む毎日が続いた。' },
+            { text: '制作会社に「専務の機嫌を取るためだけに撮り直せ」と無茶を押し付けて泣かせる', effects: { satisfaction: -12, sales: -4, income: 6, family: -8 }, flags: {}, result: '制作会社から絶縁されかけたが、社内での立場だけは保った。' },
+            { text: '勝手に起用を見送って店舗チラシに予算を回し、専務から激怒されて減給される', effects: { satisfaction: 4, sales: 8, income: -14, family: 2 }, flags: {}, result: '店舗の売上は守ったが、社内での居場所がなくなった。' }
+          ]
+        },
+        {
+          id: 'mk_03', year: '5年目', title: '現場を無視した「映え」高級路線キャンペーン',
+          text: 'MK部上層部が「高級路線キャンペーン」を強行。店舗からは「高すぎて1着も売れない」と悲鳴が上がっている。',
+          choices: [
+            { text: '「SNSのいいねでは給料は払えません」と実売ゼロの現実を突きつけ、生活者目線の価格訴求へ戻させる', effects: { satisfaction: 14, sales: 12, income: -10, family: 4 }, flags: { mkRebelCount: 1, romanCount: 1 }, result: '「左遷候補」のレッテルを貼られ給料も下がったが、売場の客足は回復した。' },
+            { text: '売上の数字は隠し、「SNSインプレッション1000万達成！」という見栄えだけの成功報告書を上げる', effects: { satisfaction: -14, sales: -6, income: 14, family: -6 }, flags: { mkSalarymanCount: 1 }, result: '上層部は大喜びし昇給が決まった。心が腐っていく音がする。' },
+            { text: '勝手にインフルエンサー契約を破棄して違約金騒動を起こす', effects: { satisfaction: -10, sales: -10, income: -12, family: -6 }, flags: {}, result: '法務部と部長から徹底的に絞られた。' },
+            { text: '店舗からの問い合わせメールを全部未読スルーしてやり過ごす', effects: { satisfaction: -12, sales: -8, income: -4, family: -6 }, flags: {}, result: '現場の信頼を完全に失った。' }
+          ]
+        },
+        {
+          /* 無茶強要回（ロマンなし）※6年目開始 */
+          id: 'mk_04', year: '6年目・春', title: '【無茶強要】意味のない500店舗一斉VMD・POP貼り替え指示',
+          text: '部長の気まぐれで「ロゴの色をわずかに変えた新POP」を全国500店舗に発送し、週末の忙しい時間帯に一斉貼り替えさせろと指示が出た。',
+          choices: [
+            { text: '「ブランド統一のためです！」と500店舗へ強硬に通達し、部長のメンツを立てる', effects: { satisfaction: -14, sales: -4, income: 12, family: -6 }, flags: { mkSalarymanCount: 1 }, result: '部長はご満悦。かつての店舗仲間からは「本部に行って変わったな」と言われた。' },
+            { text: '自分が休日出勤して関東の主要店だけこっそり貼り替え、全店完了と嘘の報告をする', effects: { satisfaction: -12, sales: 0, income: 6, family: -12 }, flags: { overtimeCount: 1 }, result: '休日は消えたが、現場の怒りだけは少し和らげた。' },
+            { text: '印刷会社に「納期遅れということにしろ」と頼み込んで先延ばしにする', effects: { satisfaction: -10, sales: 0, income: 2, family: -4 }, flags: {}, result: '姑息な工作で時間を稼いだが、自己嫌悪が酷い。' },
+            { text: '発送を独断で止めて部長に詰められ、賞与査定を大幅に落とされる', effects: { satisfaction: 4, sales: 4, income: -12, family: 2 }, flags: {}, result: '現場は守ったが、財布が寒い。' }
+          ]
+        },
+        {
+          id: 'mk_05', year: '6年目・秋', title: '役員の身内が絡む広告代理店への不透明な丸投げ',
+          text: '専務の知人の代理店に相場3倍の制作費でWeb広告を丸投げするよう暗黙の指示が出た。その予算があれば全店の販促を強化できるのに…。',
+          choices: [
+            { text: '相見積もりと費用対効果の試算書を作り「お客様の100円を無駄にできません」と稟議を差し戻す', effects: { satisfaction: 14, sales: 12, income: -10, family: 4 }, flags: { mkRebelCount: 1, romanCount: 1 }, result: '部長から「お前はもう終わりだ」と宣告されたが、若手と店長たちが密かに支持し始めた。' },
+            { text: '専務にゴマをすり、代理店との豪華な接待に同席して出世の切符を掴む', effects: { satisfaction: -16, sales: -6, income: 16, family: -8 }, flags: { mkSalarymanCount: 1 }, result: '次期課長の内示が出た。高級寿司の味は全くしなかった。' },
+            { text: '証拠も集めずに社内掲示板へ告発文を投稿して大炎上させる', effects: { satisfaction: -12, sales: -8, income: -12, family: -8 }, flags: {}, result: '孤立無援のまま厳重注意処分を受けた。' },
+            { text: '見なかったことにして言われた通りの金額でハンコを押す', effects: { satisfaction: -12, sales: -10, income: -4, family: -6 }, flags: {}, result: '酷い広告が出来上がり、無力感に吐き気がした。' }
+          ]
+        },
+        {
+          /* 無茶強要回（ロマンなし） */
+          id: 'mk_06', year: '7年目', title: '【無茶強要】SNS公式アカウントの炎上と責任の擦り付け合い',
+          text: '部長が勝手に投稿した寒いダジャレ広告がSNSで大炎上！\n部長は「担当者が勝手にやったことにして謝罪文を出せ」と責任を押し付けてきた。',
+          choices: [
+            { text: '「私の管理不足でした」と自分が泥を被って部長を守り、裏で昇格の密約を交わす', effects: { satisfaction: -16, sales: -4, income: 14, family: -8 }, flags: { mkSalarymanCount: 1 }, result: '社内で「都合のいい犬」として重宝され、給料は上がった。魂が削れた。' },
+            { text: '外注の制作会社のミスということにして、下請けにすべての責任を押し付ける', effects: { satisfaction: -14, sales: -6, income: 8, family: -6 }, flags: {}, result: '自分の身は守ったが、下請けの担当者が泣いていた顔が忘れられない。' },
+            { text: '炎上を無視してアカウントを無言削除し、さらに火に油を注ぐ', effects: { satisfaction: -12, sales: -12, income: -8, family: -6 }, flags: {}, result: 'ネットニュースにまで載り、最悪の事態になった。' },
+            { text: '部長の指示メールを役員に提出して反撃し、泥沼の派閥抗争に巻き込まれる', effects: { satisfaction: -6, sales: -4, income: -10, family: -8 }, flags: {}, result: '部長は飛ばされたが、自分も「危険人物」として干されかけた。' }
+          ]
+        },
+        {
+          /* 8年目開始 */
+          id: 'mk_07', year: '8年目', title: '店舗の声を潰す「アンケート改ざん」指示',
+          text: '全社店長アンケートの結果、「MK部の販促は現場の邪魔」という意見が8割を占めた。\n部長は「ネガティブな意見は全部削除して役員会に出せ」と命じる。',
+          choices: [
+            { text: '改ざんを拒否し、現場の厳しい生の声と具体的な改善案をセットにして役員会へ提出する', effects: { satisfaction: 14, sales: 12, income: -10, family: 6 }, flags: { mkRebelCount: 1, romanCount: 1 }, result: '部長は発狂したが、一部の役員と全国の店長たちが俺の名前を覚えた。' },
+            { text: '部長の指示通りにアンケートを捏造し、「現場満足度95%」の完璧なグラフを作る', effects: { satisfaction: -16, sales: -6, income: 14, family: -8 }, flags: { mkSalarymanCount: 1 }, result: 'MK部全体が表彰されボーナスが増えた。もう引き返せない所まで来た。' },
+            { text: 'アンケート結果そのものを紛失したことにして会議を延期させる', effects: { satisfaction: -10, sales: -6, income: -8, family: -4 }, flags: {}, result: '管理能力ゼロとみなされ評価が急落した。' },
+            { text: '店長たちに「書き直せ」と電話で圧力をかける', effects: { satisfaction: -14, sales: -8, income: 0, family: -8 }, flags: {}, result: '店舗との信頼関係が完全に崩壊した。' }
+          ]
+        },
+        {
+          /* 無茶強要回（ロマンなし） */
+          id: 'mk_08', year: '9年目', title: '【無茶強要】左遷の脅しと最後の踏み絵',
+          text: '部長に個室へ呼ばれた。「お前、そろそろ俺のやり方に従え。次の人事で地方の倉庫へ飛ばされたくないだろ？」\n家族や生活を守るためにも、ここで折れるか、それとも泥を啜るか。',
+          choices: [
+            { text: '頭を下げて部長の派閥に入り、徹底的なイエスマンとして年収と地位を守る', effects: { satisfaction: -16, sales: -4, income: 16, family: -4 }, flags: { mkSalarymanCount: 1 }, result: '安泰なポストが約束された。新卒の頃の俺が見たら殴りかかってくるだろう。' },
+            { text: '表面上だけ従うフリをして、裏で他部署の役員へ転職・異動の根回しを始める', effects: { satisfaction: -10, sales: -2, income: 6, family: -6 }, flags: {}, result: '器用に立ち回ったが、自分が何をしたいのか分からなくなってきた。' },
+            { text: '「飛ばすなら飛ばせ！」と啖呵を切り、翌月から本当に給料と権限を削られる', effects: { satisfaction: 6, sales: 4, income: -14, family: -4 }, flags: {}, result: '生活は苦しくなったが、目だけは死んでいない。' },
+            { text: '体調不良を理由に1ヶ月休職し、嵐が過ぎるのを待つ', effects: { satisfaction: -8, sales: -6, income: -10, family: 2 }, flags: {}, result: '少し休めたが、戻った時には自分の机が端っこに移動していた。' }
+          ]
+        },
+        {
+          id: 'mk_09', year: '10年目', title: 'MK部最終決戦：社内政治か、商売の本質か',
+          text: '10年目の全社方針発表会。MK部部長が「店舗の声を聞かずにブランディングだけで売る」という狂気の計画を発表しようとしている。',
+          choices: [
+            { text: '質疑応答で立ち上がり、全国500店舗の店長から集めた生の声と顧客データで「商売の主役は現場と客だ」と正論を貫く', effects: { satisfaction: 16, sales: 14, income: -6, family: 6 }, flags: { mkRebelCount: 1, romanCount: 1 }, result: '会場が静まり返った。部長の顔は真っ赤だ。……だが、社長の目だけが鋭く光っていた。' },
+            { text: '部長の計画を絶賛する補足プレゼンを完璧にこなし、社内政治の勝者として拍手を浴びる', effects: { satisfaction: -16, sales: -4, income: 16, family: -8 }, flags: { mkSalarymanCount: 1 }, result: '出世街道は安泰だ。新卒の頃に軽蔑していた“あの大人”に完全になりきった。' },
+            { text: '発表中に壇上へ駆け上がり、マイクを奪って暴言を吐く', effects: { satisfaction: -12, sales: -10, income: -14, family: -8 }, flags: {}, result: '警備員に連行され、ただのヤバい奴として社史に名を残した。' },
+            { text: '「もうどうでもいい…」と席で下を向き、ただ時間が過ぎるのを待つ', effects: { satisfaction: -14, sales: -8, income: -6, family: -4 }, flags: {}, result: '計画はそのまま通り、現場はさらに疲弊していった。' }
+          ]
+        }
+      ],
+
+      /* ==================== 海外駐在（3〜10年目：全9イベント・強制帰国判定あり） ==================== */
+      global: [
+        {
+          id: 'gl_01', year: '3年目', title: '異国の1号店立ち上げと現地スタッフ大量離職',
+          text: '東南アジアの新興国へ駐在。開店1週間前、給料日の翌日に現地スタッフの半数が「実家に帰る」と消えた！日本からの応援はゼロ。',
+          choices: [
+            { text: '現地語を必死に覚え、残ったリーダー格と屋台で朝まで飲み明かし「共同経営者になってくれ」と口説く', effects: { satisfaction: 12, sales: 14, income: 4, family: -8 }, flags: { romanCount: 1 }, result: 'リーダーが親戚を総動員してくれた！熱気あふれる初日に大行列ができた！' },
+            { text: '日系人材会社へ高額な手数料を払い、とにかく頭数だけ揃えて日本本社へ報告書を上げる', effects: { satisfaction: -6, sales: 8, income: 8, family: -10 }, flags: {}, result: '開店はできたがコストが膨らみ、現地スタッフとの距離も遠い。' },
+            { text: '「日本企業をナメるな！」と英語で怒鳴り散らす', effects: { satisfaction: -10, sales: -10, income: -4, family: -8 }, flags: {}, result: '残っていたスタッフまで翌日に全員辞めた。' },
+            { text: '「文化が違うし仕方ない」と開店を無期限延期にする', effects: { satisfaction: -10, sales: -14, income: -8, family: -4 }, flags: {}, result: '日本本社から凄まじい雷が落ちた。' }
+          ]
+        },
+        {
+          /* 無茶強要回（ロマンなし） */
+          id: 'gl_02', year: '4年目', title: '【無茶強要】現地パートナーの不正と日本本社の時差会議',
+          text: '現地の合弁パートナーが店舗の売上金から勝手に「手数料」を抜き取っていることが発覚。\n同時に日本本社からは毎晩深夜2時にオンライン会議を呼び出され、日本の家族とは完全にすれ違いだ。',
+          choices: [
+            { text: 'パートナーの不正には目をつぶり、代わりに現地の出店許可をスピード取得させて売上を伸ばす', effects: { satisfaction: -8, sales: 12, income: 8, family: -10 }, flags: {}, result: '清濁併せ呑む海外商売の現実。売上は伸びたが胃がキリキリする。' },
+            { text: '深夜2時の本社会議と昼間の店舗運営を一人で回し続け、体を酷使して不正を監視する', effects: { satisfaction: -10, sales: 8, income: 10, family: -14 }, flags: { overtimeCount: 1 }, result: '不正は止めたが、睡眠不足で倒れかけた。日本の友人からの連絡も途絶えた。' },
+            { text: 'パートナーを正面から糾弾して関係が泥沼化し、出店計画が半年止まる', effects: { satisfaction: -6, sales: -10, income: -6, family: -6 }, flags: {}, result: '正義は貫いたが、売上予算が大幅に未達になった。' },
+            { text: '日本本社に丸投げして自分は定時で帰り、現地の問題から目を逸らす', effects: { satisfaction: -8, sales: -12, income: -8, family: 2 }, flags: {}, result: '本社から「駐在員失格」の烙印を押されかけた。' }
+          ]
+        },
+        {
+          id: 'gl_03', year: '5年目', title: '現地気候に合わない日本仕様の冬物押し込み',
+          text: '常夏の国なのに、日本本社のMD部から「余った厚手のヒートインナーを売れ」とコンテナが送りつけられた。',
+          choices: [
+            { text: '「冷房が寒すぎるオフィスや海外旅行客向けの防寒ギア」として現地のSNSでバズらせて売り切る', effects: { satisfaction: 12, sales: 14, income: 6, family: -6 }, flags: { romanCount: 1 }, result: '逆転の発想が大当たり！現地の富裕層がこぞって買いに来た！' },
+            { text: '日本本社の顔を立てるため、激安価格で現地業者へ一括転売して数字だけ作る', effects: { satisfaction: -8, sales: 6, income: 6, family: -8 }, flags: {}, result: '倉庫は空いたが、自分のやっていることに虚しさを覚えた。' },
+            { text: '「こんなもの売れるか！」と日本本社へ送り返して大喧嘩する', effects: { satisfaction: -8, sales: -8, income: -6, family: -4 }, flags: {}, result: '往復の輸送費で赤字になり、本社での評判が急落した。' },
+            { text: '売場の隅に山積みにして放置する', effects: { satisfaction: -10, sales: -10, income: -6, family: -2 }, flags: {}, result: '1着も売れず、カビが生えて廃棄になった。' }
+          ]
+        },
+        {
+          /* 6年目・第1回強制帰国判定（sales < 60 で sv_returned へ） */
+          id: 'gl_04', year: '6年目・春', title: '通関トラブルと第1回・海外残留審査',
+          text: '夏物商戦のコンテナ5本が税関で止まった。ブローカーは「袖の下」を要求してくる。\n今期の会社年商が基準（60）に届かなければ、日本へ強制帰国となる瀬戸際だ！',
+          choices: [
+            { text: '袖の下は断り、現地パートナー工場から急遽オリジナルTシャツを調達して「現地限定コラボ」で売り切る', effects: { satisfaction: 12, sales: 16, income: 6, family: -8 }, flags: { romanCount: 1 }, result: '現地限定品が大爆発！ピンチを過去最高売上に変えた！' },
+            { text: '正規手続きを淡々と進めつつ、日本本社へ「不可抗力」の完璧な言い訳資料を送る', effects: { satisfaction: -6, sales: 4, income: 6, family: -8 }, flags: {}, result: '手続きは正しかったが、売上が伸び悩んだ。' },
+            { text: '税関窓口で机を叩いて「日本大使館を呼ぶぞ！」と大騒ぎする', effects: { satisfaction: -10, sales: -12, income: -6, family: -6 }, flags: {}, result: '完全に目を付けられ、コンテナは1ヶ月放置された。' },
+            { text: '「まあ来週には出るだろう」と楽観して待つ', effects: { satisfaction: -8, sales: -12, income: -6, family: -2 }, flags: {}, result: '棚がスカスカのまま週末を迎え、客を奪われた。' }
+          ],
+          gateCheck: {
+            stat: 'sales', min: 60, failRoute: 'sv_returned',
+            failText: '【強制帰国辞令】現地売上が本社の維持基準（会社年商60）に届かなかった。\n無念の帰国命令が下り、あなたは日本へ戻されSVとして再配置された……！'
+          }
+        },
+        {
+          /* 無茶強要回（ロマンなし） */
+          id: 'gl_05', year: '6年目・秋', title: '【無茶強要】一時帰国の疎外感と日本の家族の涙',
+          text: '1年ぶりの一時帰国。だが日本の友人とは全く話が噛み合わず、家族からは「いつ日本に帰ってくるの？もう限界だよ」と泣かれた。\n一方、現地からは「2号店の契約トラブル発生、今すぐ戻れ」と緊急連絡が入った。',
+          choices: [
+            { text: '家族の涙を振り切って翌朝の便で現地へ戻り、2号店の契約を力でねじ伏せる', effects: { satisfaction: -4, sales: 12, income: 10, family: -18 }, flags: {}, result: '2号店は守った。空港の搭乗口で、日本の家族との距離が決定的に開いたのを感じた。' },
+            { text: '家族との時間を優先して1週間日本に残り、2号店の好立地物件をライバルに奪われる', effects: { satisfaction: -6, sales: -12, income: -6, family: 12 }, flags: {}, result: '家族は笑顔になったが、現地事業の成長が大きく後退した。' },
+            { text: '滞在中はホテルに籠もってリモートで対応し、家族とも現地とも中途半端になる', effects: { satisfaction: -10, sales: -4, income: 0, family: -10 }, flags: {}, result: '誰の心も満たせない最悪の一時帰国になった。' },
+            { text: '現地リーダーに無理な権限移譲をして丸投げし、後で契約違反の違約金を払う羽目になる', effects: { satisfaction: -8, sales: -8, income: -8, family: 4 }, flags: {}, result: '安易な丸投げが裏目に出た。' }
+          ]
+        },
+        {
+          id: 'gl_06', year: '7年目', title: '現地モールからの理不尽な家賃2倍通告',
+          text: '1号店が大繁盛したのを見て、現地ショッピングモールのオーナーが「来月から家賃を2倍にする、嫌なら出ていけ」と脅してきた。',
+          choices: [
+            { text: '近隣の別モールと水面下で好条件の契約を結び、「明日にでも移転する」と切り返して現行家賃で再契約させる', effects: { satisfaction: 12, sales: 14, income: 8, family: -6 }, flags: { romanCount: 1 }, result: 'オーナーが青ざめて折れた！異国での交渉術が完全に板についた。' },
+            { text: '家賃2倍を渋々飲み、その分現地スタッフのシフトと手当を削って利益を維持する', effects: { satisfaction: -10, sales: 6, income: 6, family: -8 }, flags: {}, result: '利益は保ったが、スタッフの士気がガタ落ちした。' },
+            { text: '激怒して即撤退を宣言し、次の物件がないまま売上がゼロになる', effects: { satisfaction: -10, sales: -14, income: -8, family: -4 }, flags: {}, result: '感情的な判断で3ヶ月間の空白を作ってしまった。' },
+            { text: '日本本社に「なんとかしてください」と丸投げして放置する', effects: { satisfaction: -8, sales: -10, income: -8, family: -2 }, flags: {}, result: '本社が弱腰で2倍の家賃を飲み、赤字店舗に転落した。' }
+          ]
+        },
+        {
+          /* 8年目・第2回強制帰国判定（sales < 70 で sv_returned へ） */
+          id: 'gl_07', year: '8年目', title: '現地財閥ライバルの価格破壊と第2回・残留審査',
+          text: '現地財閥がそっくりの激安アパレルを隣にオープン！熾烈な消耗戦が始まった。\n会社年商70を維持できなければ、今度こそ日本へ強制帰国だ！',
+          choices: [
+            { text: '日本品質の接客と現地気候に合わせた機能性素材を徹底アピールして正面突破する', effects: { satisfaction: 12, sales: 16, income: 6, family: -8 }, flags: { romanCount: 1 }, result: '「ちゃんと良い服が買える店」として信頼を勝ち取り、財閥店を返り討ちにした！' },
+            { text: 'コスト削減と人員整理を行い、縮小均衡でなんとか赤字だけを回避する', effects: { satisfaction: -8, sales: 4, income: 8, family: -10 }, flags: {}, result: '数字の辻褄は合わせたが、店の勢いは失われた。' },
+            { text: '予算を無視して全品半額の消耗戦を仕掛け、大赤字を垂れ流す', effects: { satisfaction: -10, sales: -12, income: -8, family: -6 }, flags: {}, result: '資金力で財閥に完敗した。' },
+            { text: '気力が切れ、現地マネージャーに丸投げする', effects: { satisfaction: -10, sales: -12, income: -6, family: -2 }, flags: {}, result: '売場は荒れ放題になり売上が急落した。' }
+          ],
+          gateCheck: {
+            stat: 'sales', min: 70, failRoute: 'sv_returned',
+            failText: '【強制帰国辞令】激化する現地競争で会社年商70の壁を越えられなかった。\n現地法人の体制刷新に伴い、あなたは日本へ強制帰国（SV配属）となった……！'
+          }
+        },
+        {
+          /* 無茶強要回（ロマンなし） */
+          id: 'gl_08', year: '9年目', title: '【無茶強要】現地法人の社長就任打診と日本との決別',
+          text: '日本本社から「このまま現地法人の社長としてあと5年残ってくれ」と打診された。\n受ければ破格の駐在手当と権限が手に入るが、日本の友人・家族との縁はさらに遠のく。',
+          choices: [
+            { text: 'すべてを割り切って受諾し、異国の地で商売に人生を捧げる覚悟を決める', effects: { satisfaction: 6, sales: 12, income: 14, family: -16 }, flags: {}, result: '空港の夜景を見つめながら一人で祝杯を上げた。もう戻れない。' },
+            { text: '条件面だけシビアに交渉し、短期成果を出して高値で帰国する算段をつける', effects: { satisfaction: -4, sales: 8, income: 12, family: -10 }, flags: {}, result: 'ビジネスライクに割り切ったが、現地スタッフとの温度差が生まれた。' },
+            { text: '「日本の家族が大事なので」と断り、本社からの期待が一気に冷める', effects: { satisfaction: -6, sales: -8, income: -8, family: 10 }, flags: {}, result: '心は軽くなったが、社内の評価は下がった。' },
+            { text: '返事を先延ばしにして宙ぶらりんのまま1年を過ごす', effects: { satisfaction: -10, sales: -6, income: -6, family: -6 }, flags: {}, result: 'どっちつかずの態度で信用を落とした。' }
+          ]
+        },
+        {
+          id: 'gl_09', year: '10年目', title: '異国の10店舗目オープン：開拓者の誇り',
+          text: '強制帰国の危機をすべて結果でねじ伏せ、ついに現地10店舗目の旗艦店オープンを迎えた。\n空港に降り立つたびに感じるこの高揚感だけは本物だ。',
+          choices: [
+            { text: 'テープカットのハサミを現地リーダーに渡し「ここからはお前たちの時代だ。次は隣国へ行くぞ！」と笑う', effects: { satisfaction: 16, sales: 14, income: 6, family: -4 }, flags: { romanCount: 1 }, result: '大歓声と拍手が鳴り止まない。言葉も文化も越えて、俺は確かにここを切り拓いた。' },
+            { text: '日本本社へ完璧な業績報告書を送り、海外事業部長としての処遇アップを抜け目なく交渉する', effects: { satisfaction: 2, sales: 12, income: 14, family: -10 }, flags: {}, result: '年収は大きく跳ね上がった。異国のタワマンで一人、夜景を見下ろした。' },
+            { text: '「俺が全部作ったんだ」とワンマン体制を強める', effects: { satisfaction: -10, sales: -8, income: 0, family: -8 }, flags: {}, result: '長年支えてくれた現地リーダーが静かに去っていった。' },
+            { text: '「もう十分やったし、あとは適当に流そう」と守りに入る', effects: { satisfaction: -8, sales: -8, income: -4, family: 0 }, flags: {}, result: 'やや拍子抜けのスタートになった。' }
+          ]
+        }
+      ],
+
+      /* ==================== SV（3〜10年目：全9イベント ※強制帰国SVも共通利用） ==================== */
+      sv: [
+        {
+          id: 'sv_01', year: '3年目', title: '赤字店舗6店を押し付けられたエリア統括の洗礼',
+          text: 'SVとして6店舗を統括することになったが、任されたのは万年赤字の問題児店舗ばかり。\n移動中のSAでかき込む蕎麦とビジホの缶チューハイだけが相棒の日々が始まった。',
+          choices: [
+            { text: '一番ボロボロの店に3日間泊まり込み、店長と一緒に深夜まで売場を作り直して「勝つ体験」を共有する', effects: { satisfaction: 10, sales: 14, income: 4, family: -8 }, flags: { romanCount: 1 }, result: '体はボロボロだが、その店の売上が130%に跳ね上がり、他店の店長たちの目色も変わった。' },
+            { text: '本部マニュアルのチェックリストで全店を厳格に採点し、人件費を徹底的に削って数字だけ合わせる', effects: { satisfaction: -12, sales: 12, income: 10, family: -10 }, flags: {}, result: '短期的な利益は出たが、どの店に行っても俺の顔を見た瞬間にスタッフが黙り込むようになった。' },
+            { text: '全店長を深夜に呼び出し「予算未達なら降格だ！」と詰める', effects: { satisfaction: -12, sales: -8, income: -4, family: -10 }, flags: {}, result: '店長2人が休職し、自分が2店舗兼任する地獄に落ちた。' },
+            { text: '「立地が悪いし仕方ないよね」と予算未達を放置する', effects: { satisfaction: -8, sales: -12, income: -8, family: 0 }, flags: {}, result: '営業部長から名指しで吊るし上げられた。' }
+          ]
+        },
+        {
+          /* 無茶強要回（ロマンなし） */
+          id: 'sv_02', year: '4年目', title: '【無茶強要】店長2人が同時退職！地獄のエリア穴埋め',
+          text: '繁忙期の直前、担当エリアの店長2人が同時に退職願を出して飛んだ！\n本部は「補充は来月まで待て、SVのお前が回せ」と無慈悲に言い放つ。',
+          choices: [
+            { text: '1ヶ月間休みゼロで2店舗を掛け持ちし、SAの蕎麦だけで生き延びて売上を守る', effects: { satisfaction: -14, sales: 12, income: 10, family: -16 }, flags: { overtimeCount: 1 }, result: '数字は守り切ったが、魂が抜けかけた。ビジホの天井が滲んで見える。' },
+            { text: '他店の優秀な副店長を無理やり引き抜いて穴埋めし、その店の店長から恨まれる', effects: { satisfaction: -10, sales: 6, income: 6, family: -6 }, flags: {}, result: '全体は回ったが、エリア内の人間関係がギスギスになった。' },
+            { text: '営業時間を勝手に短縮して乗り切り、営業部長から厳重注意を受ける', effects: { satisfaction: -6, sales: -8, income: -8, family: 2 }, flags: {}, result: '体は守ったが、査定に大きく傷がついた。' },
+            { text: 'パートのお局たちに店舗運営を丸投げして逃げ、売場が荒れ果てる', effects: { satisfaction: -10, sales: -12, income: -6, family: 0 }, flags: {}, result: '翌月の棚卸しで大量のロスが発覚した。' }
+          ]
+        },
+        {
+          id: 'sv_03', year: '5年目', title: '本部の無茶な号令と店長たちの悲鳴の板挟み',
+          text: '営業部長から「今週末までに全店で夏物消化率を10%上げろ」と号令。\n店長たちからは「もう人が足りません」と着信が鳴り止まない。家族の誕生日も近い。',
+          choices: [
+            { text: '営業部長に「売れ筋3品番に絞った集中販促」を直談判し、エリア内の店長同士で応援シフトを組む', effects: { satisfaction: 10, sales: 14, income: 6, family: -4 }, flags: { romanCount: 1 }, result: 'エリア全体がチームとして動き始め、見事に消化率を達成した。' },
+            { text: '家族の誕生日をキャンセルして全店を深夜巡回し、強引なシフト詰め込みで数字をねじ込む', effects: { satisfaction: -14, sales: 14, income: 10, family: -16 }, flags: { overtimeCount: 1 }, result: '数字は達成した。ビジホの窓から見た朝焼けが、やけに虚しかった。' },
+            { text: '「俺だって辛いんだ、甘えるな！」と店長たちに部長の言葉をぶつける', effects: { satisfaction: -12, sales: -6, income: -4, family: -10 }, flags: {}, result: '離職ドミノが発生し現場は崩壊した。' },
+            { text: '営業部長に嘘の進捗報告を上げてごまかす', effects: { satisfaction: -10, sales: -10, income: -10, family: -4 }, flags: {}, result: '月曜のPOSデータで即座にバレて信用を失った。' }
+          ]
+        },
+        {
+          /* 無茶強要回（ロマンなし）※6年目開始 */
+          id: 'sv_04', year: '6年目・春', title: '【無茶強要】不採算店舗の閉店通告とパート全員の涙',
+          text: '本部から「お前のエリアの老舗店を来月末で閉店しろ。パート20人の雇い止めはお前が直接説明しろ」と非情な命令が下った。',
+          choices: [
+            { text: '感情を殺して淡々と閉店と雇い止めを言い渡し、本部のコスト削減計画を完遂する', effects: { satisfaction: -16, sales: 10, income: 10, family: -10 }, flags: {}, result: '泣き叫ぶパートたちの前で頭を下げ続けた。今夜の缶チューハイは味がしない。' },
+            { text: '深夜まで他店への移籍先を必死に探して奔走し、自分の体力と休日をすべて削る', effects: { satisfaction: -8, sales: 4, income: 4, family: -16 }, flags: { overtimeCount: 1 }, result: '半数のパートは救えたが、過労で点滴を打つ羽目になった。' },
+            { text: '店長に説明を丸投げして自分はバックヤードに隠れる', effects: { satisfaction: -14, sales: -4, income: -4, family: -6 }, flags: {}, result: 'エリア中から「卑怯なSV」と軽蔑された。' },
+            { text: '本部に「閉店撤回しろ！」と噛みつき、結局閉店した上で自分の評価だけ落ちる', effects: { satisfaction: -6, sales: -6, income: -10, family: -2 }, flags: {}, result: '何も変えられず、ただ左遷リストに載っただけだった。' }
+          ]
+        },
+        {
+          id: 'sv_05', year: '6年目・秋', title: '大型台風直撃と深夜の緊急店舗巡回',
+          text: '猛烈な台風がエリアを直撃。店舗からは雨漏りと帰宅困難の連絡が相次ぐ。\n本部からは「他社が開けているなら開けろ」という無責任な指示。',
+          choices: [
+            { text: '「人命が最優先だ、責任は俺が取る」と独断で全店を臨時休業させ、スタッフを安全に帰宅させる', effects: { satisfaction: 12, sales: 6, income: -4, family: 6 }, flags: { romanCount: 1 }, result: '始末書を書かされたが、全店の結束が過去最高になり翌月の売上が爆発した。' },
+            { text: '暴風雨の中を車で全店巡回してバケツを並べ、本部の顔を立てて営業を強行する', effects: { satisfaction: -14, sales: 12, income: 8, family: -12 }, flags: { overtimeCount: 1 }, result: '本部からは褒められたが、高熱を出して3日間寝込んだ。' },
+            { text: '「本部指示だ、バケツで受けて営業しろ！」と電話で怒鳴る', effects: { satisfaction: -12, sales: -8, income: -6, family: -10 }, flags: {}, result: 'SNSで「ブラック企業」と炎上した。' },
+            { text: '「各店長の判断に任せます」と丸投げしてホテルで寝る', effects: { satisfaction: -10, sales: -8, income: -8, family: 0 }, flags: {}, result: '現場は大混乱し、誰も指示を聞かなくなった。' }
+          ]
+        },
+        {
+          /* 無茶強要回（ロマンなし） */
+          id: 'sv_06', year: '7年目', title: '【無茶強要】商業施設デベロッパーからの理不尽な退去圧力',
+          text: 'エリアの稼ぎ頭である大型モールの担当者から「土日の売上をもっと上げないと、次の契約更新はしない」と脅された。\nだが本部は販促費を1円も出してくれない。',
+          choices: [
+            { text: '週末の休日をすべて潰して自分が店頭で声出し販売に立ち、気合と残業で売上を底上げする', effects: { satisfaction: -12, sales: 12, income: 8, family: -16 }, flags: { overtimeCount: 1 }, result: '契約更新は勝ち取った。帰宅すると家の中が真っ暗だった。' },
+            { text: '他店の売れ筋商品を強引にこの店へ集約し、他店の売上を犠牲にしてモール店だけ勝たせる', effects: { satisfaction: -10, sales: 8, income: 6, family: -4 }, flags: {}, result: 'モール店は助かったが、他店の店長たちから総スカンを食らった。' },
+            { text: 'モール担当者への過剰な接待に自腹を切り、なんとか更新を取り付ける', effects: { satisfaction: -10, sales: 6, income: -10, family: -8 }, flags: {}, result: '財布も心もすり減った。' },
+            { text: '「無理なものは無理」と諦めて退去を受け入れ、エリア売上が激減する', effects: { satisfaction: -8, sales: -14, income: -8, family: 2 }, flags: {}, result: '営業会議でボロクソに叩かれた。' }
+          ]
+        },
+        {
+          /* 8年目開始 */
+          id: 'sv_07', year: '8年目', title: 'エース店長の引き抜き危機',
+          text: '手塩にかけて育てたエリア一番のエース店長が、競合他社から好条件でヘッドハントされたと相談してきた。\n彼が抜けたらエリアの売上はガタ落ちだ。',
+          choices: [
+            { text: '役員へ直談判して特例の昇格枠を勝ち取り、「俺と一緒にこの会社を面白くしよう」と真正面から引き止める', effects: { satisfaction: 12, sales: 12, income: 4, family: 4 }, flags: { romanCount: 1 }, result: 'エース店長は目を潤ませて残留を決めた！エリアの勢いがさらに加速した。' },
+            { text: '「今辞めたら残されたスタッフはどうなるんだ！」と情に訴えて強引に引き止める', effects: { satisfaction: -8, sales: 4, income: 2, family: -6 }, flags: {}, result: '一応残ってくれたが、どこか目が冷めてしまった。' },
+            { text: '引き止めを諦め、自分の評価が落ちないよう後任の引き継ぎ資料だけを急いで作らせる', effects: { satisfaction: -10, sales: -6, income: 4, family: -6 }, flags: {}, result: '冷たい対応に、周囲の店長たちも静かに転職サイトを開き始めた。' },
+            { text: '「裏切り者め！」と激怒して追い出す', effects: { satisfaction: -12, sales: -12, income: -6, family: -8 }, flags: {}, result: 'エース店長は優秀なバイト数人も連れて他社へ移籍した。' }
+          ]
+        },
+        {
+          /* 無茶強要回（ロマンなし） */
+          id: 'sv_08', year: '9年目', title: '【無茶強要】社用車10万キロの孤独と健康診断の赤信号',
+          text: '健康診断で肝機能と血圧に「要精密検査」の赤文字。走行距離10万キロを超えた社用車の中で、ふと動悸が止まらなくなる。\nだが明日から年に一度の大型商戦が始まる。',
+          choices: [
+            { text: '診断書をダッシュボードの奥に隠し、栄養ドリンクを煽って商戦をフル稼働で乗り切る', effects: { satisfaction: -14, sales: 14, income: 10, family: -14 }, flags: { overtimeCount: 1 }, result: '商戦は大成功。だが夜中に胸を押さえて目が覚める日が増えた。' },
+            { text: '店長たちに業務を丸投げして自分は病院へ行き、商戦の数字を落とす', effects: { satisfaction: -6, sales: -10, income: -6, family: 4 }, flags: {}, result: '体は少し休まったが、営業部長から冷たい目で見られた。' },
+            { text: '商戦中だけ他エリアのSVに頭を下げてヘルプを頼み、後で倍の借りを背負う', effects: { satisfaction: -10, sales: 4, income: 0, family: -6 }, flags: {}, result: 'その場は凌いだが、翌月から地獄の恩返しが始まった。' },
+            { text: '酒の量を増やして不安を誤魔化しながら車を走らせる', effects: { satisfaction: -14, sales: 2, income: -2, family: -12 }, flags: {}, result: '何のために走っているのか、もう分からない。' }
+          ]
+        },
+        {
+          id: 'sv_09', year: '10年目', title: '10年目のエリア統括：燃え尽きるか、伝説になるか',
+          text: '10年目。あなたの担当エリアは全社トップクラスの売上規模に成長した。\nSAの蕎麦を啜りながら、最後の決断を下す。',
+          choices: [
+            { text: '育てた店長たちに権限を委譲し、「俺がいなくても勝てる最高のエリア」を完成させる', effects: { satisfaction: 14, sales: 12, income: 6, family: 8 }, flags: { romanCount: 1 }, result: '「佐藤SVのおかげで仕事が楽しいです！」店長たちの笑顔を見て、ようやく肩の荷が下りた。' },
+            { text: '感情を完全に殺し、数字と効率だけの冷徹なエリア統括マシーンとして全店を管理し抜く', effects: { satisfaction: -14, sales: 16, income: 12, family: -14 }, flags: {}, result: '数字は完璧だ。ただ、ビジホのベッドで天井を見つめる夜がたまらなく冷たい。' },
+            { text: '「もっと数字を出せ！」とさらに厳しく店長たちを追い込む', effects: { satisfaction: -12, sales: -4, income: 0, family: -10 }, flags: {}, result: 'せっかく育った店長たちが次々と他社へ引き抜かれていった。' },
+            { text: '「もう疲れた…」と巡回をサボり、車の中で昼寝する日々に入る', effects: { satisfaction: -10, sales: -12, income: -8, family: 0 }, flags: {}, result: 'エリアの売上はみるみる落ち込んだ。' }
+          ]
+        }
+      ],
+
+      /* ==================== スター店長（3〜10年目：全9イベント） ==================== */
+      star_manager: [
+        {
+          id: 'sm_01', year: '3年目', title: '旗艦店の運営と常連客との絆',
+          text: '現場のカリスマ「スター店長」の道を選んだ。だが本部からは「画一的なマニュアル通りの接客を徹底しろ」と口うるさく言われている。',
+          choices: [
+            { text: 'マニュアルの枠を超え、常連客の名前と好みを覚える「街のクローゼット」のような温かい接客を作る', effects: { satisfaction: 14, sales: 2, income: 0, family: 12 }, flags: { romanCount: 1 }, result: '常連客が口コミで客を連れてくる最高の店になった！全社年商への影響は小さいが毎日が楽しい。' },
+            { text: '本部マニュアルを100%忠実に守り、無駄のない無機質なオペレーションを徹底する', effects: { satisfaction: -10, sales: 4, income: 6, family: -4 }, flags: {}, result: '本部の点数は上がったが、常連客からは「冷たくなったね」と言われた。' },
+            { text: '「うちの店は俺の城だ！」と本部の視察担当を門前払いする', effects: { satisfaction: -8, sales: -6, income: -8, family: -4 }, flags: {}, result: 'ブラックリスト入りし、良い商品の配分を減らされた。' },
+            { text: '「楽しくやろうぜ！」とシフト管理も在庫管理もユルユルにする', effects: { satisfaction: -6, sales: -10, income: -8, family: 6 }, flags: {}, result: '棚卸しで大量のロスが発覚し、空気が険悪になった。' }
+          ]
+        },
+        {
+          /* 無茶強要回（ロマンなし） */
+          id: 'sm_02', year: '4年目', title: '【無茶強要】最低賃金引き上げとシフト枠の大幅カット',
+          text: '地域の最低賃金が上がり、本部から「人件費予算は変えないからシフト時間を20%削れ」と通達。\nお気に入りのバイトたちの生活がかかっている。',
+          choices: [
+            { text: 'バイトのシフトを守るため、自分が毎日サービス残業で穴埋めして体を酷使する', effects: { satisfaction: -6, sales: 2, income: -4, family: -10 }, flags: { overtimeCount: 1 }, result: 'バイトからは感謝されたが、休日に遊ぶ体力がなくなった。' },
+            { text: '心を鬼にして古参バイトのシフトをバッサリ削り、本部予算を守る', effects: { satisfaction: -12, sales: 4, income: 6, family: -8 }, flags: {}, result: '「店長は裏切り者だ」と陰口を叩かれ、店の空気が冷えた。' },
+            { text: '予算オーバーを無視してシフトを組み、賞与査定で大幅に減額される', effects: { satisfaction: 4, sales: -2, income: -10, family: 8 }, flags: {}, result: '店の笑顔は守ったが、自分の給料がさらに下がった。' },
+            { text: '試着室や清掃を完全に手抜きして省人化し、常連客からクレームが入る', effects: { satisfaction: -10, sales: -6, income: 0, family: -2 }, flags: {}, result: '店の評判が少し落ちてしまった。' }
+          ]
+        },
+        {
+          id: 'sm_03', year: '5年目', title: '問題児バイトの育成と地域の夏祭りコラボ',
+          text: '他店でクビ寸前だったヤンチャなフリーターが配属されてきた。商店街の夏祭りが近いが、本部は「地域イベントに関わるな」と冷たい。',
+          choices: [
+            { text: 'フリーターを夏祭り特設ワゴンの責任者に大抜擢し、地域の人たちと一緒に汗を流して盛り上げる', effects: { satisfaction: 14, sales: 4, income: -2, family: 14 }, flags: { romanCount: 1 }, result: 'フリーターが覚醒し、街中から愛される名物スタッフに！休日はみんなでBBQをした。' },
+            { text: '本部指示通りに地域イベントは断り、フリーターには裏方の品出しだけを淡々とやらせる', effects: { satisfaction: -8, sales: 4, income: 4, family: -4 }, flags: {}, result: '波風は立たないが、活気がなくフリーターもすぐ辞めた。' },
+            { text: '「使えない奴はいらん」と初日で厳しく詰めて辞めさせる', effects: { satisfaction: -10, sales: -4, income: 0, family: -8 }, flags: {}, result: '人手不足が悪化し、他のバイトも萎縮した。' },
+            { text: '「適当にやってていいよ」と放置して甘やかす', effects: { satisfaction: -8, sales: -6, income: -4, family: 0 }, flags: {}, result: '無断欠勤を繰り返し、他スタッフの不満が爆発した。' }
+          ]
+        },
+        {
+          /* 無茶強要回（ロマンなし）※6年目開始 */
+          id: 'sm_04', year: '6年目・春', title: '【無茶強要】SNS悪質クレーマーの来店と動画撮影',
+          text: '再生数稼ぎの迷惑系配信者が店に押しかけ、スタッフにスマホを向けて「この服ダサい！」と絡み始めた。\n本部は「炎上を避けろ、刺激するな」と言うだけで助けてくれない。',
+          choices: [
+            { text: '自分が前に出て30分間ひたすら土下座同然で謝り続け、スタッフを守り切る', effects: { satisfaction: -10, sales: -2, income: -2, family: 6 }, flags: {}, result: 'スタッフは守ったが、情けない動画が拡散されメンタルが削れた。' },
+            { text: '警察を呼んで強制退去させ、本部から「大事にするな」と始末書を書かされる', effects: { satisfaction: 2, sales: -4, income: -8, family: 6 }, flags: {}, result: 'スカッとしたが、本部からの評価は下がった。' },
+            { text: '配信者を無視してバックヤードへ避難させ、売り場が一時無法地帯になる', effects: { satisfaction: -10, sales: -8, income: -4, family: -4 }, flags: {}, result: '常連客が怖がって帰ってしまった。' },
+            { text: '割引券を渡して穏便に引き取ってもらい、味を占められて翌週も来られる', effects: { satisfaction: -12, sales: -6, income: -6, family: -4 }, flags: {}, result: '最悪の悪循環を生んでしまった。' }
+          ]
+        },
+        {
+          id: 'sm_05', year: '6年目・秋', title: '年収の天井と、本部エリート同期からのマウント',
+          text: '同期の飲み会。MD部やSVに出世した同期が年収自慢をする。\n店長の給料テーブルには明確な天井があり、いくら愛されても年収は大きく上がらない現実に直面した。',
+          choices: [
+            { text: '「年収じゃ負けるけど、俺の店には毎日『ありがとう』って笑ってくれる客と仲間がいるよ」と笑い飛ばす', effects: { satisfaction: 14, sales: 2, income: -2, family: 12 }, flags: { romanCount: 1 }, result: '同期の目が少しだけ羨ましそうに揺れた。俺は俺の戦場で勝っている。' },
+            { text: '少しでも手当を稼ぐため、休日を返上して深夜の棚卸しや他店ヘルプに明け暮れる', effects: { satisfaction: -8, sales: 6, income: 8, family: -12 }, flags: { overtimeCount: 1 }, result: '少しは稼げたが、仲間と笑う時間が消えて本末転倒になった。' },
+            { text: '「現場も知らないくせに！」と飲み会で大喧嘩して飛び出す', effects: { satisfaction: -10, sales: -2, income: -4, family: -10 }, flags: {}, result: '翌朝、猛烈な自己嫌悪と二日酔いだけが残った。' },
+            { text: '「俺の人生これでよかったのか…」と落ち込み、仕事に身が入らなくなる', effects: { satisfaction: -12, sales: -6, income: -4, family: -6 }, flags: {}, result: '暗い顔がスタッフに伝染し、売上が落ちてしまった。' }
+          ]
+        },
+        {
+          /* 無茶強要回（ロマンなし） */
+          id: 'sm_06', year: '7年目', title: '【無茶強要】ベテランパート同士の派閥争い勃発',
+          text: '店を支えてくれていたお局派と主婦パート派が、些細なことから大喧嘩！\n「あっちと同じシフトなら辞める！」と両方から詰め寄られている。',
+          choices: [
+            { text: 'シフトを完全に真っ二つに分け、足りない時間帯は自分がすべて入って丸く収める', effects: { satisfaction: -8, sales: 2, income: -2, family: -10 }, flags: { overtimeCount: 1 }, result: '店は回ったが、自分の休みが消えた。' },
+            { text: 'どちらにもいい顔をして愚痴を聞き続け、自分のメンタルがすり減る', effects: { satisfaction: -12, sales: 0, income: 0, family: -4 }, flags: {}, result: '板挟みで胃薬が手放せなくなった。' },
+            { text: '「喧嘩するなら両方シフト減らすぞ」と厳しく叱り、店の空気が冷え切る', effects: { satisfaction: -10, sales: -4, income: 2, family: -8 }, flags: {}, result: '喧嘩は止まったが、笑顔も消えた。' },
+            { text: '見て見ぬふりをして放置し、結果的に優秀な方が辞めてしまう', effects: { satisfaction: -10, sales: -8, income: -4, family: -6 }, flags: {}, result: '大きな戦力を失ってしまった。' }
+          ]
+        },
+        {
+          /* 8年目開始 */
+          id: 'sm_07', year: '8年目', title: '近隣に超大型の競合ファストファッションが開店',
+          text: '徒歩3分の場所に世界最大級のファストファッションが開店！初日から客足がごっそり奪われた。',
+          choices: [
+            { text: '品揃えでは勝てないと割り切り、「スタッフ全員が常連客の専属スタイリストになる」超密着接客で対抗する', effects: { satisfaction: 14, sales: 4, income: 0, family: 12 }, flags: { romanCount: 1 }, result: '「あっちは広いけど、こっちの方が楽しい」と常連客が戻ってきた！' },
+            { text: '本部の指示通りに値下げとチラシ配布だけを淡々と繰り返す', effects: { satisfaction: -8, sales: 2, income: 2, family: -4 }, flags: {}, result: 'ジリ貧のまま、なんとなく客数が減っていった。' },
+            { text: '「あんな外資に負けるな！」とスタッフに無理な声出しを強要する', effects: { satisfaction: -10, sales: -4, income: -2, family: -8 }, flags: {}, result: '客が引いてしまい逆効果だった。' },
+            { text: '「どうせ勝てないし…」と早々に白旗を上げる', effects: { satisfaction: -12, sales: -10, income: -6, family: -2 }, flags: {}, result: '店に活気がなくなった。' }
+          ]
+        },
+        {
+          /* 無茶強要回（ロマンなし） */
+          id: 'sm_08', year: '9年目', title: '【無茶強要】店舗の老朽化と修繕費ゼロの現実',
+          text: 'エアコンが故障し、試着室のカーテンもボロボロ。だが本部は「来期のリニューアルまで修繕費は出さない」と冷たい。',
+          choices: [
+            { text: '自腹でサーキュレーターと新しいカーテンを買い込み、スタッフと休日にDIYで直す', effects: { satisfaction: 2, sales: 2, income: -10, family: 6 }, flags: {}, result: '店は快適になったが、自分の貯金がまた減った。' },
+            { text: '「本部の予算が出ないので」と諦め、暑い店内でスタッフと耐え忍ぶ', effects: { satisfaction: -10, sales: -6, income: 0, family: -6 }, flags: {}, result: '客もスタッフもバテてしまい、売上が落ちた。' },
+            { text: '本部の施設管理部に毎日鬼電して無理やり予算を奪い取り、本部から完全に嫌われる', effects: { satisfaction: -4, sales: 2, income: -6, family: 2 }, flags: {}, result: 'エアコンは直ったが、本部の敵がまた増えた。' },
+            { text: '壊れた試着室を閉鎖して放置し、客の待ち時間が激増する', effects: { satisfaction: -10, sales: -8, income: -2, family: -4 }, flags: {}, result: '口コミサイトに星1つを書かれた。' }
+          ]
+        },
+        {
+          id: 'sm_09', year: '10年目', title: '10年目の旗艦店：伝説のローカルスターへ',
+          text: '気づけば10年。かつて育てたバイトが社員になり、昔いびってきたお局も今では一番の理解者だ。\n本部から「そろそろSVにならないか」と打診が来たが、目の前には笑顔で溢れる自分の店がある。',
+          choices: [
+            { text: '「俺の居場所はここです。この街で一番愛される店を作り続けます」と誇りを持って現場に残る', effects: { satisfaction: 16, sales: 2, income: 0, family: 14 }, flags: { romanCount: 1 }, result: '「店長、ずっとここにいてくださいよ！」スタッフと常連客の笑顔が、何よりの勲章だ。' },
+            { text: '条件面だけシビアに交渉し、給与アップが見込めるならと淡々と受け入れる準備をする', effects: { satisfaction: -4, sales: 6, income: 8, family: -6 }, flags: {}, result: '現実的な判断だが、心のどこかで現場への未練が疼いている。' },
+            { text: '「本部なんてクソ食らえだ！」と打診を喧嘩腰に断る', effects: { satisfaction: -6, sales: -4, income: -6, family: -4 }, flags: {}, result: '少し角が立ち、本部の担当者とギクシャクした。' },
+            { text: '迷った末に返事を先延ばしにし、中途半端な態度を続ける', effects: { satisfaction: -8, sales: -4, income: -4, family: -4 }, flags: {}, result: '打診は自然消滅し、モヤモヤが残った。' }
+          ]
+        }
+      ]
+    };
+
+    /* ------------------------------------------------------------------------
+       ENDING_TYPES: 10タイプ診断定義（優先順位順に判定）
+       ------------------------------------------------------------------------ */
+    const ENDING_TYPES = [
+      {
+        id: 'legend_merchant',
+        name: '伝説の商売人',
+        check: (s) =>
+          (s.stats.satisfaction >= 70 && s.stats.sales >= 70 && s.stats.income >= 70 && s.stats.family >= 70) ||
+          (s.route === 'hq_mk' && s.flags.mkRebelCount >= 3 && s.stats.satisfaction >= 80 && s.stats.sales >= 75),
+        comment: '商売と無関係な理不尽をすべて跳ね返し、現場の熱狂も数字も味方もかっさらったバグみたいな存在。お局も役員もいつの間にかファンになっている。もはやアパレル業界の都市伝説。'
+      },
+      {
+        id: 'lonely_monster',
+        name: '孤独な怪物役員',
+        check: (s) =>
+          s.route === 'hq_md' && s.stats.sales >= 80 && s.stats.income >= 80 && s.stats.family <= 35,
+        comment: 'MDとして会社の売上を数％押し上げ、タワマンも手に入れた。ただ、日曜の夜に酒を飲める相手が一人もいない。スマホの通知はチャットと証券アプリだけ。'
+      },
+      {
+        id: 'sold_soul',
+        name: '魂を売った優等生',
+        check: (s) =>
+          (s.route === 'hq_mk' && s.flags.mkSalarymanCount >= 3) ||
+          (s.stats.income >= 75 && s.stats.satisfaction <= 35),
+        comment: '「上長の意向」「体裁」「意味のない資料作り」を完璧にこなし、同期最速で出世。口座残高は潤ったが、鏡に映る目が完全に死んでいる。新卒の頃に嫌っていた“あのベテラン”に、今あなたが一番近い。'
+      },
+      {
+        id: 'overseas_pioneer',
+        name: '海を渡った開拓者',
+        check: (s) =>
+          s.flags.overseasRetained === true && s.stats.sales >= 75 && s.stats.satisfaction >= 70 && s.stats.family <= 40,
+        comment: '強制帰国のプレッシャーを結果でねじ伏せ、異国で店を回し続けている。日本の友人とは疎遠になり、一時帰国しても話が噛み合わない。それでも空港に降り立つ高揚感だけは手放せない。'
+      },
+      {
+        id: 'burned_sv',
+        name: '燃え尽きた敏腕SV',
+        check: (s) =>
+          (s.route === 'sv' || s.route === 'sv_returned') && s.stats.sales >= 70 && s.stats.satisfaction <= 40 && s.stats.family <= 40,
+        comment: '担当エリアの数字はすべて達成した。移動中のSAで食べる蕎麦と、ビジネスホテルの缶チューハイだけが相棒。誰よりも会社に貢献しているのに、なぜか一番報われていない気がしてならない。'
+      },
+      {
+        id: 'local_star',
+        name: '現場のカリスマ・ローカルスター',
+        check: (s) =>
+          s.route === 'star_manager' && s.stats.satisfaction >= 75 && s.stats.family >= 70 && s.stats.sales <= 45,
+        comment: '売上規模こそ本部役員には見向きもされないが、あなたの店には常連と笑顔が絶えない。休日は仲間と遊び倒す。出世レースからは降りたが、人生の勝率はかなり高い。'
+      },
+      {
+        id: 'self_revolutionary',
+        name: '自己満の革命家',
+        check: (s) =>
+          s.stats.satisfaction >= 75 && s.stats.sales <= 40 && s.stats.income <= 40,
+        comment: '「俺は正しい商売をしている」という確信だけは誰にも負けない。ただ、売上も給料もついてこないため、周囲からは“ちょっと面倒な熱い人”扱い。そろそろ現実のP/Lとも向き合おう。'
+      },
+      {
+        id: 'peaceful_inventory',
+        name: '平穏な万年在庫担当',
+        check: (s) =>
+          s.route === 'hq_inv' && s.stats.family >= 70 && s.stats.income <= 45,
+        comment: '土日休みで趣味も飲み会も謳歌し、メンタルは至って健康。ただ、昇格の気配はまったくなく、給料明細を見るたびに「まあ、これが一番幸せだよな…」と自分に言い聞かせて3年が経った。'
+      },
+      {
+        id: 'quiet_quitter',
+        name: '静かなる退職者',
+        check: (s) =>
+          s.stats.satisfaction <= 40 && s.stats.sales <= 40 && s.stats.income <= 40 && s.stats.family <= 40,
+        comment: 'お局にも本部にもすり減らされ、気づけば心も口座も人間関係もギリギリ。だが、ここで終わりではない。荷物をまとめて、まずはよく冷えた酒を1本開けるところからやり直せばいい。'
+      },
+      {
+        id: 'balancer',
+        name: '器用貧乏なバランサー',
+        check: () => true,
+        comment: '大きく失敗もしないが、誰かの記憶に残るほどの伝説もない。仕事もプライベートも「まあ悪くはない」65点の人生。一番平和で、一番ちょっとだけ悔しいポジション。'
+      }
+    ];
+
+
+    /* ========================================================================
+       2. レトロ効果音エンジン（Web Audio API）
+       ======================================================================== */
+    const SFX = {
+      ctx: null,
+      enabled: true,
+
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+
+      tone(freq, type, dur, delay = 0, vol = 0.06) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+          gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(this.ctx.currentTime + delay);
+          osc.stop(this.ctx.currentTime + delay + dur);
+        } catch (e) {}
+      },
+
+      select() { this.tone(680, 'square', 0.04, 0, 0.05); },
+      confirm() {
+        this.tone(660, 'square', 0.05, 0, 0.06);
+        this.tone(880, 'square', 0.07, 0.045, 0.05);
+      },
+      warn() {
+        this.tone(180, 'sawtooth', 0.12, 0, 0.1);
+        this.tone(110, 'square', 0.2, 0.1, 0.1);
+      },
+      transfer() {
+        this.tone(440, 'square', 0.08, 0, 0.07);
+        this.tone(554, 'square', 0.08, 0.09, 0.07);
+        this.tone(659, 'square', 0.14, 0.18, 0.07);
+      },
+      fanfare() {
+        const notes = [523, 659, 784, 1046];
+        notes.forEach((n, i) => this.tone(n, 'square', 0.14, i * 0.11, 0.07));
+      },
+      // エンディング用：祝福のレトロ・ファンファーレ音（約1.8秒）
+      celebrationFanfare() {
+        if (!this.enabled) return;
+        const seq = [
+          // 華やかな8bit風ファンファーレ（C5-E5-G5-C6, G5-C6...）
+          { f: 523.25, t: 0.00, d: 0.12, type: 'square', v: 0.08 },
+          { f: 659.25, t: 0.12, d: 0.12, type: 'square', v: 0.08 },
+          { f: 783.99, t: 0.24, d: 0.12, type: 'square', v: 0.08 },
+          { f: 1046.5, t: 0.36, d: 0.26, type: 'square', v: 0.09 },
+          { f: 783.99, t: 0.66, d: 0.14, type: 'square', v: 0.08 },
+          { f: 1046.5, t: 0.82, d: 0.90, type: 'square', v: 0.09 },
+          // 和音ベース（C4-G4-E5-C5）
+          { f: 261.63, t: 0.00, d: 0.34, type: 'triangle', v: 0.09 },
+          { f: 392.00, t: 0.36, d: 0.28, type: 'triangle', v: 0.09 },
+          { f: 523.25, t: 0.82, d: 0.90, type: 'triangle', v: 0.08 },
+          { f: 659.25, t: 0.82, d: 0.90, type: 'triangle', v: 0.07 }
+        ];
+        seq.forEach((n) => this.tone(n.f, n.type, n.d, n.t, n.v));
+      }
+    };
+
+
+    /* ========================================================================
+       2.5 BGM再生・フェード管理エンジン（./audio/ 自動読込 ＋ ローカルテスト対応）
+       ======================================================================== */
+    const BGM_TRACKS = {
+      avanti: {
+        title: '01_はじまりのアバンティ',
+        desc: '1〜2年目（店舗編）',
+        defaultSrc: './audio/01_はじまりのアバンティ.mp3',
+        keywords: ['アバンティ', 'avanti', '01_']
+      },
+      high_tempo: {
+        title: '02_high tempo',
+        desc: '3年目〜（SV・スター店長）',
+        defaultSrc: './audio/02_high tempo.mp3',
+        keywords: ['high tempo', 'hightempo', '02_']
+      },
+      runner: {
+        title: '君もランナー',
+        desc: '3年目〜（海外駐在・MD部）',
+        defaultSrc: './audio/君もランナー.mp3',
+        keywords: ['ランナー', 'runner']
+      },
+      sauna: {
+        title: 'かけこみサウナ',
+        desc: '3年目〜（在庫部）',
+        defaultSrc: './audio/かけこみサウナ.mp3',
+        keywords: ['サウナ', 'sauna']
+      },
+      shobai_band: {
+        title: '商売バンド',
+        desc: '3年目〜（MK部）',
+        defaultSrc: './audio/商売バンド.mp3',
+        keywords: ['商売バンド', 'shobai']
+      },
+      reading_trip: {
+        title: 'Reading Trip',
+        desc: 'エンディング（ファンファーレ後）',
+        defaultSrc: './audio/Reading Trip.mp3',
+        keywords: ['reading', 'trip']
+      }
+    };
+
+    function getBgmKeyForRoute(route) {
+      if (route === 'store') return 'avanti';
+      if (route === 'sv' || route === 'sv_returned' || route === 'star_manager') return 'high_tempo';
+      if (route === 'global' || route === 'hq_md') return 'runner';
+      if (route === 'hq_inv') return 'sauna';
+      if (route === 'hq_mk') return 'shobai_band';
+      return 'avanti';
+    }
+
+    const BGM = {
+      enabled: true,
+      volume: 0.15, // デフォルト15%（プレイの邪魔にならない小さな音量）
+      currentKey: null,
+      audio: null,
+      fadeTimer: null,
+      endingTimer: null,
+      customUrls: {},
+      customNames: {},
+
+      getSrc(key) {
+        return this.customUrls[key] || BGM_TRACKS[key].defaultSrc;
+      },
+
+      clearTimers() {
+        if (this.fadeTimer) {
+          clearInterval(this.fadeTimer);
+          this.fadeTimer = null;
+        }
+        if (this.endingTimer) {
+          clearTimeout(this.endingTimer);
+          this.endingTimer = null;
+        }
+      },
+
+      updateUI() {
+        const nameEl = document.getElementById('bgmTrackName');
+        const toggleBtn = document.getElementById('bgmToggleBtn');
+        const volVal = document.getElementById('bgmVolVal');
+        const slider = document.getElementById('bgmVolSlider');
+
+        if (toggleBtn) toggleBtn.textContent = this.enabled ? 'BGM: ON' : 'BGM: OFF';
+        if (volVal) volVal.textContent = `${Math.round(this.volume * 100)}%`;
+        if (slider) slider.value = Math.round(this.volume * 100);
+
+        if (nameEl) {
+          if (!this.currentKey) {
+            nameEl.textContent = 'BGM: 待機中';
+          } else {
+            const t = BGM_TRACKS[this.currentKey];
+            nameEl.textContent = this.enabled ? t.title : `${t.title} (OFF)`;
+          }
+        }
+      },
+
+      fadeTo(targetVol, durationMs, onComplete) {
+        if (this.fadeTimer) {
+          clearInterval(this.fadeTimer);
+          this.fadeTimer = null;
+        }
+        if (!this.audio) {
+          if (onComplete) onComplete();
+          return;
+        }
+        const steps = 16;
+        const stepTime = Math.max(15, Math.floor(durationMs / steps));
+        const startVol = this.audio.volume;
+        const diff = targetVol - startVol;
+        let count = 0;
+
+        this.fadeTimer = setInterval(() => {
+          count++;
+          if (!this.audio) {
+            clearInterval(this.fadeTimer);
+            this.fadeTimer = null;
+            return;
+          }
+          const nextVol = startVol + (diff * count) / steps;
+          this.audio.volume = Math.max(0, Math.min(1, nextVol));
+          if (count >= steps) {
+            clearInterval(this.fadeTimer);
+            this.fadeTimer = null;
+            this.audio.volume = Math.max(0, Math.min(1, targetVol));
+            if (onComplete) onComplete();
+          }
+        }, stepTime);
+      },
+
+      play(key, forceRestart = false) {
+        if (!BGM_TRACKS[key]) return;
+        if (this.endingTimer) {
+          clearTimeout(this.endingTimer);
+          this.endingTimer = null;
+        }
+        if (this.currentKey === key && !forceRestart && this.audio && !this.audio.paused) {
+          this.updateUI();
+          return;
+        }
+
+        const startNewTrack = () => {
+          if (this.audio) {
+            this.audio.pause();
+            this.audio = null;
+          }
+          this.currentKey = key;
+          this.updateUI();
+
+          if (!this.enabled) return;
+
+          const audio = new Audio(this.getSrc(key));
+          audio.loop = true;
+          audio.volume = 0;
+          this.audio = audio;
+
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise.then(() => {
+              if (this.audio === audio && this.enabled) {
+                this.fadeTo(this.volume, 600);
+              }
+            }).catch(() => {
+              // 音源未配置や自動再生ブロック時は静かに待機
+            });
+          } else {
+            this.fadeTo(this.volume, 600);
+          }
+        };
+
+        if (this.audio && !this.audio.paused) {
+          this.fadeTo(0, 350, startNewTrack);
+        } else {
+          startNewTrack();
+        }
+      },
+
+      playForRoute(route) {
+        const key = getBgmKeyForRoute(route);
+        this.play(key);
+      },
+
+      stopImmediate() {
+        this.clearTimers();
+        if (this.audio) {
+          this.audio.pause();
+          this.audio.currentTime = 0;
+          this.audio = null;
+        }
+      },
+
+      toggle() {
+        this.enabled = !this.enabled;
+        if (!this.enabled) {
+          if (this.audio) {
+            this.fadeTo(0, 200, () => {
+              if (this.audio) this.audio.pause();
+            });
+          }
+        } else if (this.currentKey) {
+          this.play(this.currentKey, true);
+        }
+        this.updateUI();
+      },
+
+      setVolume(val0to1) {
+        this.volume = Math.max(0, Math.min(1, val0to1));
+        if (this.audio && !this.audio.paused && this.enabled && !this.fadeTimer) {
+          this.audio.volume = this.volume;
+        }
+        this.updateUI();
+      },
+
+      setCustomFile(key, file) {
+        if (!BGM_TRACKS[key] || !file) return;
+        if (this.customUrls[key]) {
+          URL.revokeObjectURL(this.customUrls[key]);
+        }
+        this.customUrls[key] = URL.createObjectURL(file);
+        this.customNames[key] = file.name;
+        // 現在再生中（または待機中）の曲なら即座に差し替えて再生
+        if (this.currentKey === key && this.enabled) {
+          this.play(key, true);
+        }
+      },
+
+      handleBulkFiles(fileList) {
+        const files = Array.from(fileList || []);
+        let matchedCount = 0;
+        files.forEach((file) => {
+          const lower = file.name.toLowerCase();
+          for (const [key, track] of Object.entries(BGM_TRACKS)) {
+            const hit = track.keywords.some((kw) => lower.includes(kw.toLowerCase()));
+            if (hit) {
+              this.setCustomFile(key, file);
+              matchedCount++;
+              break;
+            }
+          }
+        });
+        renderBgmModalList();
+        showToast(`${matchedCount}曲のローカルMP3を自動マッチングしました`);
+      }
+    };
+
+    function renderBgmModalList() {
+      const listEl = document.getElementById('bgmFileList');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+
+      Object.entries(BGM_TRACKS).forEach(([key, track]) => {
+        const row = document.createElement('div');
+        row.className = 'file-row';
+        const isCustom = !!BGM.customNames[key];
+        const statusText = isCustom
+          ? `読込済: ${BGM.customNames[key]}`
+          : `デフォルト: ${track.defaultSrc}`;
+
+        row.innerHTML = `
+          <div class="file-row-meta">
+            <strong>${track.title} <span style="color:var(--gray); font-weight:normal;">(${track.desc})</span></strong>
+            <span class="file-status ${isCustom ? 'loaded' : ''}">${statusText}</span>
+          </div>
+          <div>
+            <button type="button" class="bgm-mini-btn" data-pick="${key}">個別選択</button>
+            <input type="file" accept="audio/*" class="file-input-hidden" id="pick_${key}">
+          </div>
+        `;
+
+        const btn = row.querySelector(`[data-pick="${key}"]`);
+        const input = row.querySelector(`#pick_${key}`);
+        btn.addEventListener('click', () => input.click());
+        input.addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (f) {
+            BGM.setCustomFile(key, f);
+            renderBgmModalList();
+            showToast(`「${track.title}」を読み込みました`);
+          }
+        });
+
+        listEl.appendChild(row);
+      });
+    }
+
+
+    /* ========================================================================
+       3. ゲームエンジンロジック
+       ======================================================================== */
+    const state = {
+      route: 'store',
+      eventIndex: 0,
+      stats: { satisfaction: 50, sales: 50, income: 50, family: 50 },
+      aptitude: { md: 0, inv: 0, mk: 0, global: 0 },
+      flags: {
+        overtimeCount: 0,
+        romanCount: 0,
+        mkRebelCount: 0,
+        mkSalarymanCount: 0,
+        overseasRetained: false,
+        mkReversed: false
+      },
+      checkedTransfer6: false,
+      checkedTransfer8: false,
+      history: []
+    };
+
+    const el = {
+      appWrap: document.getElementById('appWrap'),
+      statusBar: document.getElementById('statusBar'),
+      metaYear: document.getElementById('metaYear'),
+      metaRole: document.getElementById('metaRole'),
+      valSat: document.getElementById('valSat'),
+      valSal: document.getElementById('valSal'),
+      valInc: document.getElementById('valInc'),
+      valFam: document.getElementById('valFam'),
+      barSat: document.getElementById('barSat'),
+      barSal: document.getElementById('barSal'),
+      barInc: document.getElementById('barInc'),
+      barFam: document.getElementById('barFam'),
+      mainView: document.getElementById('mainView'),
+      soundBtn: document.getElementById('soundBtn'),
+      toast: document.getElementById('toast')
+    };
+
+    function clamp(v) {
+      return Math.max(0, Math.min(100, v));
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.style.display = 'block';
+      setTimeout(() => { el.toast.style.display = 'none'; }, 2200);
+    }
+
+    function triggerShake() {
+      el.appWrap.classList.remove('do-shake');
+      void el.appWrap.offsetWidth;
+      el.appWrap.classList.add('do-shake');
+    }
+
+    function updateStatusBar(yearLabel) {
+      const s = state.stats;
+      const meta = ROUTE_META[state.route] || ROUTE_META.store;
+      if (yearLabel) el.metaYear.textContent = yearLabel;
+      el.metaRole.textContent = `役職：${meta.role}`;
+
+      const pairs = [
+        [el.valSat, el.barSat, s.satisfaction],
+        [el.valSal, el.barSal, s.sales],
+        [el.valInc, el.barInc, s.income],
+        [el.valFam, el.barFam, s.family]
+      ];
+
+      pairs.forEach(([valEl, barEl, val]) => {
+        valEl.textContent = val;
+        valEl.className = val <= 30 ? 'text-red' : '';
+        barEl.style.width = `${val}%`;
+        barEl.className = val <= 30 ? 'bar-fill low' : 'bar-fill';
+      });
+    }
+
+    function resetState() {
+      state.route = 'store';
+      state.eventIndex = 0;
+      state.stats = { satisfaction: 50, sales: 50, income: 50, family: 50 };
+      state.aptitude = { md: 0, inv: 0, mk: 0, global: 0 };
+      state.flags = {
+        overtimeCount: 0,
+        romanCount: 0,
+        mkRebelCount: 0,
+        mkSalarymanCount: 0,
+        overseasRetained: false,
+        mkReversed: false
+      };
+      state.checkedTransfer6 = false;
+      state.checkedTransfer8 = false;
+      state.history = ['1年目: 店舗配属'];
+    }
+
+    /* --- タイトル画面 --- */
+    function renderTitle() {
+      BGM.clearTimers();
+      el.statusBar.style.display = 'none';
+      el.mainView.innerHTML = `
+        <div class="title-box">
+          <h1 class="title-logo">低価格アパレル・キャリアサバイバル<br>〜10年後の俺は何者か〜</h1>
+          <div class="btn-row" style="margin-top: 20px;">
+            <button id="btnStart1" class="primary-btn">▶ 1年目（店舗編）から始める</button>
+            <button id="btnStart3" class="secondary-btn">▶ 3年目（各ルート直行）から始める</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('btnStart1').addEventListener('click', () => {
+        SFX.init();
+        SFX.confirm();
+        resetState();
+        el.statusBar.style.display = 'block';
+        BGM.playForRoute('store');
+        renderCurrentEvent();
+      });
+
+      document.getElementById('btnStart3').addEventListener('click', () => {
+        SFX.init();
+        SFX.confirm();
+        resetState();
+        el.statusBar.style.display = 'block';
+        updateStatusBar('3年目・ルート選択');
+        renderDirectBranchMenu();
+      });
+    }
+
+    /* --- テスト・周回用：3年目直行メニュー --- */
+    function renderDirectBranchMenu() {
+      el.mainView.innerHTML = `
+        <div class="event-header">
+          <span>3年目直行モード</span>
+          <span>ルート選択</span>
+        </div>
+        <h2 class="event-title">3年目から挑む部署・キャリアを選べ</h2>
+        <p class="event-text">各ルート全9イベント（3年目〜10年目）。6年目・8年目に満足度トリガー異動が発動します。</p>
+        <div class="branch-grid" id="directGrid"></div>
+      `;
+
+      const grid = document.getElementById('directGrid');
+      ALL_CAREER_ROUTES.forEach((opt) => {
+        const card = document.createElement('button');
+        card.className = 'branch-card';
+        card.innerHTML = `
+          <span class="branch-name">▶ ${opt.name}</span>
+          <span class="branch-sub">${opt.sub}</span>
+        `;
+        card.addEventListener('click', () => {
+          SFX.confirm();
+          state.route = opt.id;
+          state.eventIndex = 0;
+          state.history = [`3年目: ${ROUTE_META[opt.id].name}（直行）`];
+          BGM.playForRoute(state.route);
+          renderCurrentEvent();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    /* --- 現在のイベントリスト取得 --- */
+    function getCurrentEventList() {
+      if (state.route === 'sv_returned') return SCENARIO_DATA.sv;
+      return SCENARIO_DATA[state.route];
+    }
+
+    /* --- イベント進行＆6年目/8年目の満足度トリガー異動チェック --- */
+    function renderCurrentEvent() {
+      // 6年目開始時（index === 3）の満足度トリガー異動チェック
+      if (state.route !== 'store' && state.eventIndex === 3 && !state.checkedTransfer6) {
+        state.checkedTransfer6 = true;
+        if (state.stats.satisfaction >= 75 || state.stats.satisfaction <= 35) {
+          renderSatisfactionTransferOffer('6年目');
+          return;
+        }
+      }
+
+      // 8年目開始時（index === 6）の満足度トリガー異動チェック
+      if (state.route !== 'store' && state.eventIndex === 6 && !state.checkedTransfer8) {
+        state.checkedTransfer8 = true;
+        if (state.stats.satisfaction >= 75 || state.stats.satisfaction <= 35) {
+          renderSatisfactionTransferOffer('8年目');
+          return;
+        }
+      }
+
+      const list = getCurrentEventList();
+      if (state.eventIndex >= list.length) {
+        if (state.route === 'store') {
+          renderYear3AptitudeTransfer();
+        } else {
+          finalizeRouteAndShowEnding();
+        }
+        return;
+      }
+
+      const ev = list[state.eventIndex];
+      updateStatusBar(ev.year);
+      BGM.playForRoute(state.route);
+
+      const shuffledChoices = shuffle(ev.choices);
+      const routeInfo = ROUTE_META[state.route];
+
+      el.mainView.innerHTML = `
+        <div class="event-header">
+          <span>${routeInfo.name}</span>
+          <span>${ev.year} (${state.eventIndex + 1} / ${list.length})</span>
+        </div>
+        <h2 class="event-title">${ev.title}</h2>
+        <p class="event-text">${ev.text}</p>
+        <div class="cmd-list" id="cmdList"></div>
+      `;
+
+      const cmdList = document.getElementById('cmdList');
+      shuffledChoices.forEach((ch) => {
+        const btn = document.createElement('button');
+        btn.className = 'cmd-btn';
+        btn.innerHTML = `<span class="cmd-arrow">▶</span><span>${ch.text}</span>`;
+        btn.addEventListener('click', () => {
+          SFX.confirm();
+          applyChoice(ev, ch);
+        });
+        cmdList.appendChild(btn);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* --- 選択結果の反映 --- */
+    function applyChoice(ev, ch) {
+      const eff = ch.effects || {};
+      state.stats.satisfaction = clamp(state.stats.satisfaction + (eff.satisfaction || 0));
+      state.stats.sales        = clamp(state.stats.sales + (eff.sales || 0));
+      state.stats.income       = clamp(state.stats.income + (eff.income || 0));
+      state.stats.family       = clamp(state.stats.family + (eff.family || 0));
+
+      // 店舗編の適性ポイント加算
+      if (ch.aptitude) {
+        Object.keys(ch.aptitude).forEach((k) => {
+          state.aptitude[k] = (state.aptitude[k] || 0) + ch.aptitude[k];
+        });
+      }
+
+      // フラグ加算
+      if (ch.flags) {
+        Object.keys(ch.flags).forEach((k) => {
+          state.flags[k] = (state.flags[k] || 0) + ch.flags[k];
+        });
+      }
+
+      const minVal = Math.min(eff.satisfaction || 0, eff.sales || 0, eff.income || 0, eff.family || 0);
+      if (minVal <= -10) {
+        SFX.warn();
+        triggerShake();
+      }
+
+      // 海外ルート：強制帰国判定（gateCheck）
+      let gateFailHtml = '';
+      if (state.route === 'global' && ev.gateCheck) {
+        const g = ev.gateCheck;
+        if (state.stats[g.stat] < g.min) {
+          state.route = g.failRoute; // 'sv_returned'
+          state.history.push(`${ev.year}: 海外より強制帰国→SV`);
+          BGM.playForRoute(state.route);
+          SFX.warn();
+          triggerShake();
+          gateFailHtml = `<div class="alert-banner">${g.failText}</div>`;
+        }
+      }
+
+      updateStatusBar(ev.year);
+
+      const fmtDelta = (label, val) => {
+        const sign = val > 0 ? `+${val}` : `${val}`;
+        const cls = val < 0 ? 'neg' : (val > 0 ? 'pos' : '');
+        return `<span class="delta-badge ${cls}">${label} ${sign}</span>`;
+      };
+
+      const sakeMsg = SAKE_COMMENTS[Math.floor(Math.random() * SAKE_COMMENTS.length)];
+
+      el.mainView.innerHTML = `
+        <div class="event-header">
+          <span>結果ログ</span>
+          <span>${ev.year}</span>
+        </div>
+        <h2 class="event-title">${ev.title}</h2>
+        <p class="event-text">${ch.result}</p>
+        <div class="delta-row">
+          ${fmtDelta('満足度', eff.satisfaction || 0)}
+          ${fmtDelta('会社年商', eff.sales || 0)}
+          ${fmtDelta('自分年収', eff.income || 0)}
+          ${fmtDelta('家族・友人', eff.family || 0)}
+        </div>
+        ${gateFailHtml}
+        <div class="sake-note">🍺 ${sakeMsg}</div>
+        <div class="btn-row">
+          <button id="btnNext" class="primary-btn">▶ 次へ進む</button>
+        </div>
+      `;
+
+      document.getElementById('btnNext').addEventListener('click', () => {
+        SFX.select();
+        state.eventIndex += 1;
+        renderCurrentEvent();
+      });
+    }
+
+    /* --- 3年目突入時：店舗パートの選択の偏りによる自動異動辞令 --- */
+    function renderYear3AptitudeTransfer() {
+      SFX.transfer();
+      updateStatusBar('3年目・人事辞令');
+
+      const apt = state.aptitude;
+      const entries = [
+        { key: 'md',     route: 'hq_md',  label: '商品・MD適性',   val: apt.md },
+        { key: 'inv',    route: 'hq_inv', label: '在庫・物流適性', val: apt.inv },
+        { key: 'mk',     route: 'hq_mk',  label: '販促・MK適性',   val: apt.mk },
+        { key: 'global', route: 'global', label: '海外事業適性',   val: apt.global }
+      ].sort((a, b) => b.val - a.val);
+
+      const top = entries[0];
+      const second = entries[1];
+      const hasSpecialistBias = top.val >= 3 && top.val > second.val;
+
+      let offeredRoute = '';
+      let offerReason = '';
+      let stayRoute = state.stats.sales >= 55 ? 'sv' : 'star_manager';
+
+      if (hasSpecialistBias) {
+        offeredRoute = top.route;
+        offerReason = `店舗での2年間、あなたの行動は明確に【${top.label}】へ偏っていた。\n本部人事はその突出した適性を見抜き、以下の異動辞令を下した！`;
+      } else {
+        offeredRoute = stayRoute;
+        offerReason = `店舗での2年間、あなたは特定の専門分野に偏らず、現場全体をバランスよく回した。\n人事からは現場の要として【${ROUTE_META[offeredRoute].name}】への抜擢辞令が出た！`;
+      }
+
+      const offeredMeta = ROUTE_META[offeredRoute];
+      const altStayRoute = offeredRoute === 'sv' ? 'star_manager' : 'sv';
+      const altStayMeta = ROUTE_META[altStayRoute];
+
+      el.mainView.innerHTML = `
+        <div class="event-header">
+          <span>3年目・人事辞令</span>
+          <span>適性判定結果</span>
+        </div>
+        <h2 class="event-title">辞令：【${offeredMeta.name}】への配属を命ず</h2>
+        <p class="event-text">${offerReason}</p>
+        <div class="summary-grid">
+          <div>商品(MD)適性：${apt.md}</div>
+          <div>在庫(INV)適性：${apt.inv}</div>
+          <div>販促(MK)適性：${apt.mk}</div>
+          <div>海外適性：${apt.global}</div>
+        </div>
+        <div class="btn-row" style="margin-top:16px;">
+          <button id="btnAccept" class="primary-btn">▶ 辞令を受けて【${offeredMeta.name}】へ進む</button>
+          <button id="btnStay" class="secondary-btn">▶ 辞令を辞退し、現場の【${altStayMeta.name}】として残る</button>
+        </div>
+      `;
+
+      document.getElementById('btnAccept').addEventListener('click', () => {
+        SFX.confirm();
+        state.route = offeredRoute;
+        state.eventIndex = 0;
+        state.history.push(`3年目: ${offeredMeta.name}へ異動`);
+        BGM.playForRoute(state.route);
+        renderCurrentEvent();
+      });
+
+      document.getElementById('btnStay').addEventListener('click', () => {
+        SFX.confirm();
+        state.route = altStayRoute;
+        state.eventIndex = 0;
+        state.history.push(`3年目: 現場残留（${altStayMeta.name}）`);
+        BGM.playForRoute(state.route);
+        renderCurrentEvent();
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* --- 6年目・8年目：満足度トリガー異動ギミック --- */
+    function renderSatisfactionTransferOffer(yearLabel) {
+      SFX.transfer();
+      updateStatusBar(`${yearLabel}・異動オファー`);
+
+      const isHigh = state.stats.satisfaction >= 75;
+      const curRoute = state.route === 'sv_returned' ? 'sv' : state.route;
+      const candidates = shuffle(ALL_CAREER_ROUTES.filter((r) => r.id !== curRoute)).slice(0, 3);
+
+      const title = isHigh
+        ? `【抜擢引き抜きオファー】圧倒的な評判が他部署に届いた`
+        : `【配置転換の打診】限界を察した人事からの緊急面談`;
+
+      const desc = isHigh
+        ? `現在の職場での満足度（${state.stats.satisfaction}）と生き生きとした働きぶりが役員の耳に入った。\n「ぜひうちの部署でその力を発揮してほしい」と他部署から熱い引き抜きオファーが届いている。\n異動するか、今の部署に踏みとどまるかは自分で選べる。`
+        : `現在の職場への満足度（${state.stats.satisfaction}）が危険水域まで落ち込んでいる。\n人事部長から個室に呼ばれ「そろそろ環境を変えて心機一転しないか」と配置転換の打診を受けた。\n異動するか、今の部署で意地を張って踏みとどまるかは自分で選べる。`;
+
+      el.mainView.innerHTML = `
+        <div class="event-header">
+          <span>${yearLabel}・満足度トリガー発動</span>
+          <span>異動選択</span>
+        </div>
+        <h2 class="event-title">${title}</h2>
+        <p class="event-text">${desc}</p>
+        <div class="branch-grid" id="offerGrid"></div>
+        <div class="btn-row" style="margin-top:12px;">
+          <button id="btnKeepRoute" class="secondary-btn">▶ オファーを断り、今の【${ROUTE_META[state.route].name}】に踏みとどまる</button>
+        </div>
+      `;
+
+      const grid = document.getElementById('offerGrid');
+      candidates.forEach((opt) => {
+        const card = document.createElement('button');
+        card.className = 'branch-card';
+        card.innerHTML = `
+          <span class="branch-name">▶ 【${opt.name}】へ異動する</span>
+          <span class="branch-sub">${opt.sub}</span>
+        `;
+        card.addEventListener('click', () => {
+          SFX.confirm();
+          state.route = opt.id;
+          // 異動による心機一転（満足度を少しリセット寄りへ調整）
+          if (!isHigh) state.stats.satisfaction = clamp(state.stats.satisfaction + 12);
+          state.history.push(`${yearLabel}: ${opt.name}へ異動`);
+          BGM.playForRoute(state.route);
+          renderCurrentEvent();
+        });
+        grid.appendChild(card);
+      });
+
+      document.getElementById('btnKeepRoute').addEventListener('click', () => {
+        SFX.select();
+        state.history.push(`${yearLabel}: ${ROUTE_META[state.route].name}に残留`);
+        renderCurrentEvent();
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* --- 10年目終了時：特殊イベント＆エンディング遷移 --- */
+    function finalizeRouteAndShowEnding() {
+      if (state.route === 'global') {
+        state.flags.overseasRetained = true;
+      }
+
+      if (state.route === 'hq_mk' && state.flags.mkRebelCount >= 3 && !state.flags.mkReversed) {
+        state.flags.mkReversed = true;
+        state.stats.satisfaction = clamp(state.stats.satisfaction + 25);
+        state.stats.sales        = clamp(state.stats.sales + 20);
+        state.stats.income       = clamp(state.stats.income + 20);
+        updateStatusBar('10年目・大逆転');
+        SFX.fanfare();
+
+        el.mainView.innerHTML = `
+          <div class="event-header">
+            <span>本部：MK部 特殊イベント</span>
+            <span>10年目</span>
+          </div>
+          <h2 class="event-title">現場と顧客の支持が、役員を黙らせた</h2>
+          <div class="reverse-banner">
+            理不尽な社内政治に屈せず商売を貫き通したあなたに対し、全国の店長と顧客から圧倒的な支持が集まった。
+            社長はMK部部長を更迭し、あなたを全社改革のリーダーに抜擢した！
+          </div>
+          <div class="delta-row">
+            <span class="delta-badge pos">満足度 +25</span>
+            <span class="delta-badge pos">会社年商 +20</span>
+            <span class="delta-badge pos">自分年収 +20</span>
+          </div>
+          <div class="btn-row">
+            <button id="btnToEnding" class="primary-btn">▶ 10年後の診断結果を見る</button>
+          </div>
+        `;
+
+        document.getElementById('btnToEnding').addEventListener('click', () => {
+          SFX.confirm();
+          renderEnding();
+        });
+        return;
+      }
+
+      renderEnding();
+    }
+
+    /* --- 4指標 SVG レーダーチャート --- */
+    function buildRadarSVG(stats) {
+      const cx = 110, cy = 110, r = 72;
+      const vals = [stats.satisfaction, stats.sales, stats.income, stats.family];
+      const angles = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
+
+      const pt = (val, idx) => {
+        const dist = (val / 100) * r;
+        const x = cx + dist * Math.cos(angles[idx]);
+        const y = cy + dist * Math.sin(angles[idx]);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      };
+
+      const gridLevels = [25, 50, 75, 100].map((lv) => {
+        const pts = angles.map((_, i) => pt(lv, i)).join(' ');
+        return `<polygon points="${pts}" fill="none" stroke="#333333" stroke-width="1"/>`;
+      }).join('');
+
+      const dataPts = vals.map((v, i) => pt(v, i)).join(' ');
+      const dots = vals.map((v, i) => {
+        const [x, y] = pt(v, i).split(',');
+        const fill = v <= 35 ? '#d93838' : '#eaeaea';
+        return `<circle cx="${x}" cy="${y}" r="3.5" fill="${fill}" stroke="#0a0a0a" stroke-width="1"/>`;
+      }).join('');
+
+      return `
+        <svg viewBox="0 0 220 220" width="220" height="220" aria-label="4指標レーダーチャート">
+          ${gridLevels}
+          <line x1="${cx}" y1="${cy - r}" x2="${cx}" y2="${cy + r}" stroke="#444" stroke-width="1"/>
+          <line x1="${cx - r}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="#444" stroke-width="1"/>
+          <polygon points="${dataPts}" fill="rgba(234,234,234,0.22)" stroke="#eaeaea" stroke-width="2"/>
+          ${dots}
+          <text x="${cx}" y="22" fill="#eaeaea" font-size="11" text-anchor="middle">満足度(${stats.satisfaction})</text>
+          <text x="${cx + r + 8}" y="${cy + 4}" fill="#eaeaea" font-size="11" text-anchor="start">年商(${stats.sales})</text>
+          <text x="${cx}" y="206" fill="#eaeaea" font-size="11" text-anchor="middle">年収(${stats.income})</text>
+          <text x="${cx - r - 8}" y="${cy + 4}" fill="#eaeaea" font-size="11" text-anchor="end">家族(${stats.family})</text>
+        </svg>
+      `;
+    }
+
+    /* --- エンディング＆10タイプ診断画面 --- */
+    function renderEnding() {
+      // 1. 再生中のBGMを止め、祝福のレトロ・ファンファーレ（約1.8秒）を鳴らす
+      BGM.stopImmediate();
+      SFX.celebrationFanfare();
+
+      // 2. ファンファーレ終了後、自動的に Reading Trip をフェードインでループ再生
+      BGM.endingTimer = setTimeout(() => {
+        BGM.play('reading_trip', true);
+      }, 1850);
+
+      updateStatusBar('10年目・完了');
+
+      const matched = ENDING_TYPES.find((t) => t.check(state)) || ENDING_TYPES[ENDING_TYPES.length - 1];
+      const meta = ROUTE_META[state.route] || ROUTE_META.store;
+      const radarSvg = buildRadarSVG(state.stats);
+
+      const shareText = `【低価格アパレル・キャリアサバイバル】\n10年後の俺は『[${meta.subBadge}] ${matched.name}』だった。\n満足度:${state.stats.satisfaction} / 会社年商:${state.stats.sales} / 自分年収:${state.stats.income} / 家族・友人:${state.stats.family}\n#佐藤の地べたブログ`;
+      const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+
+      el.mainView.innerHTML = `
+        <div class="ending-head">
+          <div class="ending-subrole">[${meta.subBadge}]</div>
+          <h2 class="ending-type">診断結果：${matched.name}</h2>
+        </div>
+
+        <div class="ending-body">
+          <div class="radar-wrap">${radarSvg}</div>
+          <div>
+            <p class="event-text">${matched.comment}</p>
+            <div class="summary-grid">
+              <div>最終ルート：${meta.name}</div>
+              <div>商売ロマン貫徹：${state.flags.romanCount}回</div>
+              <div>残業ゴリ押し：${state.flags.overtimeCount}回</div>
+              <div>MK部反抗回数：${state.flags.mkRebelCount}回</div>
+            </div>
+            <div class="history-box">
+              <strong>キャリア履歴：</strong>${state.history.join(' → ')}
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row horizontal">
+          <a href="${tweetUrl}" target="_blank" rel="noopener noreferrer" class="primary-btn">▶ X（旧Twitter）で結果をシェア</a>
+          <button id="btnCopy" class="secondary-btn">▶ 結果をクリップボードにコピー</button>
+        </div>
+
+        <div class="btn-row horizontal">
+          <button id="btnRetry1" class="secondary-btn">▶ もう一度1年目から</button>
+          <button id="btnRetry3" class="secondary-btn">▶ 3年目直行メニューへ</button>
+        </div>
+      `;
+
+      document.getElementById('btnCopy').addEventListener('click', () => {
+        SFX.select();
+        const ta = document.createElement('textarea');
+        ta.value = shareText;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('診断結果をコピーしました！');
+        } catch (e) {
+          showToast('コピーに失敗しました');
+        }
+        document.body.removeChild(ta);
+      });
+
+      document.getElementById('btnRetry1').addEventListener('click', () => {
+        SFX.confirm();
+        resetState();
+        BGM.playForRoute('store');
+        renderCurrentEvent();
+      });
+
+      document.getElementById('btnRetry3').addEventListener('click', () => {
+        SFX.confirm();
+        resetState();
+        BGM.stopImmediate();
+        updateStatusBar('3年目・ルート選択');
+        renderDirectBranchMenu();
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    el.soundBtn.addEventListener('click', () => {
+      SFX.enabled = !SFX.enabled;
+      el.soundBtn.textContent = SFX.enabled ? 'SE: ON' : 'SE: OFF';
+      if (SFX.enabled) SFX.select();
+    });
+
+    /* BGMコントロール＆モーダルイベント登録 */
+    document.getElementById('bgmToggleBtn').addEventListener('click', () => {
+      SFX.init();
+      BGM.toggle();
+    });
+
+    document.getElementById('bgmVolSlider').addEventListener('input', (e) => {
+      BGM.setVolume(Number(e.target.value) / 100);
+    });
+
+    const bgmModal = document.getElementById('bgmModal');
+    const closeBgmModal = () => bgmModal.classList.remove('open');
+
+    document.getElementById('bgmLoadBtn').addEventListener('click', () => {
+      SFX.select();
+      renderBgmModalList();
+      bgmModal.classList.add('open');
+    });
+    document.getElementById('bgmModalClose').addEventListener('click', closeBgmModal);
+    document.getElementById('bgmModalCloseBottom').addEventListener('click', closeBgmModal);
+    bgmModal.addEventListener('click', (e) => {
+      if (e.target === bgmModal) closeBgmModal();
+    });
+
+    document.getElementById('bgmBulkSelectBtn').addEventListener('click', () => {
+      document.getElementById('bgmBulkInput').click();
+    });
+    document.getElementById('bgmBulkInput').addEventListener('change', (e) => {
+      if (e.target.files && e.target.files.length > 0) {
+        BGM.handleBulkFiles(e.target.files);
+      }
+    });
+
+    window.onload = function () {
+      BGM.updateUI();
+      renderTitle();
+    };
+  </script>
+</body>
+</html>
