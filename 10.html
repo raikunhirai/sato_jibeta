@@ -1635,41 +1635,41 @@
     /* ========================================================================
        2.5 BGM再生・フェード管理エンジン（./audio/ 自動読込 ＋ ローカルテスト対応）
        ======================================================================== */
-    const BGM_TRACKS = {
+    const BGM_TRACKS = {const BGM_TRACKS = {
       avanti: {
         title: '01_はじまりのアバンティ',
         desc: '1〜2年目（店舗編）',
-        defaultSrc: './audio/01_はじまりのアバンティ.mp3',
+        defaultSrc: encodeURI('./01_はじまりのアバンティ.mp3'),
         keywords: ['アバンティ', 'avanti', '01_']
       },
       high_tempo: {
-        title: '02_high tempo',
+        title: '02_High-Tempo',
         desc: '3年目〜（SV・スター店長）',
-        defaultSrc: './audio/02_high tempo.mp3',
-        keywords: ['high tempo', 'hightempo', '02_']
+        defaultSrc: encodeURI('./02_High-Tempo.mp3'),
+        keywords: ['high-tempo', 'high tempo', 'hightempo', '02_']
       },
       runner: {
         title: '君もランナー',
         desc: '3年目〜（海外駐在・MD部）',
-        defaultSrc: './audio/君もランナー.mp3',
+        defaultSrc: encodeURI('./君もランナー.mp3'),
         keywords: ['ランナー', 'runner']
       },
       sauna: {
-        title: 'かけこみサウナ',
+        title: '6_かけこみサウナ',
         desc: '3年目〜（在庫部）',
-        defaultSrc: './audio/かけこみサウナ.mp3',
+        defaultSrc: encodeURI('./6_かけこみサウナ.mp3'),
         keywords: ['サウナ', 'sauna']
       },
       shobai_band: {
-        title: '商売バンド',
+        title: '05_商売バンド',
         desc: '3年目〜（MK部）',
-        defaultSrc: './audio/商売バンド.mp3',
+        defaultSrc: encodeURI('./05_商売バンド.mp3'),
         keywords: ['商売バンド', 'shobai']
       },
       reading_trip: {
         title: 'Reading Trip',
         desc: 'エンディング（ファンファーレ後）',
-        defaultSrc: './audio/Reading Trip.mp3',
+        defaultSrc: encodeURI('./Reading Trip.mp3'),
         keywords: ['reading', 'trip']
       }
     };
